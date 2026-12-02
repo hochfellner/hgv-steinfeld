@@ -1,0 +1,65 @@
+# Veröffentlicht die Webseite auf GitHub Pages.
+#  - bei jeder Änderung im Repository (push auf main)
+#  - täglich: holt vorher Termine und Vorstand aus ClubDesk und prüft das Aufnahmeformular
+# Schlägt etwas fehl, schickt GitHub automatisch eine E-Mail an den Repository-Besitzer.
+name: Webseite veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * *"   # täglich ca. 5:17 / 6:17 Uhr österreichischer Zeit
+  workflow_dispatch:        # zusätzlich per Knopf unter "Actions" startbar
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  veroeffentlichen:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Daten von ClubDesk holen
+        id: abruf
+        if: github.event_name != 'push'
+        continue-on-error: true    # Seite trotzdem veröffentlichen; Fehler wird unten gemeldet
+        env:
+          CLUBDESK_URL: ${{ vars.CLUBDESK_URL || 'https://hgvsteinfeld.clubdesk.com' }}
+        run: python3 _werkzeuge/clubdesk_abruf.py
+
+      - name: Änderungen speichern
+        if: github.event_name != 'push'
+        run: |
+          git config user.name  "ClubDesk-Abgleich"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/js/termine.js index.html
+          git diff --cached --quiet || (git commit -m "Termine/Vorstand aus ClubDesk aktualisiert" && git push)
+
+      - name: Seite zusammenstellen (ohne Werkzeuge und README)
+        run: |
+          mkdir _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_werkzeuge' --exclude '_site' --exclude 'README.md' ./ _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: Fehler beim ClubDesk-Abgleich melden
+        if: steps.abruf.outcome == 'failure'
+        run: |
+          echo "::error::Der ClubDesk-Abgleich ist fehlgeschlagen – siehe Schritt 'Daten von ClubDesk holen'."
+          exit 1

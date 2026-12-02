@@ -1,0 +1,86 @@
+<!-- Eigenes Formular, das direkt an ClubDesk sendet.
+     NICHT IN BETRIEB: ClubDesk prüft Anmeldungen mit einem Captcha (ALTCHA), das nur auf der ClubDesk-Seite selbst funktioniert.
+     Aufbewahrt für den Fall, dass ClubDesk das Captcha abschaltbar macht oder eine Schnittstelle anbietet.
+     Der zugehörige Versand-Code steht in assets/js/main.js (Abschnitt „Aufnahmeformular“). -->
+      <!--
+        FORMULAR-VERSAND:
+        Das Formular sendet direkt an das ClubDesk-Formular „Mitglied werden“ (action=…).
+        Die Feldnamen (1000039_…) stammen aus ClubDesk und dürfen nicht geändert werden.
+        Der tägliche ClubDesk-Abgleich (GitHub Action) prüft, ob sie noch stimmen.
+        Ohne action-Adresse (data-clubdesk entfernen) öffnet sich stattdessen das E-Mail-Programm.
+      -->
+      <form class="form-card" id="aufnahme" method="post" accept-charset="UTF-8" data-clubdesk
+            action="https://hgvsteinfeld.clubdesk.com/mitglied_werden?step=FORM_SUBMIT" novalidate>
+        <input type="hidden" name="1000039">
+        <input type="hidden" name="1000039_col_024" value="query">
+        <div hidden aria-hidden="true"><input type="text" name="079_col_023" value="" tabindex="-1" autocomplete="off"></div>
+
+        <fieldset>
+          <legend><span class="num">1</span>Antragstellerin / Antragsteller</legend>
+          <div class="fields">
+            <div class="field"><label for="vorname">Vorname</label><input id="vorname" name="1000039_col_1" data-label="Vorname" type="text" autocomplete="given-name" required></div>
+            <div class="field"><label for="nachname">Nachname</label><input id="nachname" name="1000039_col_2" data-label="Nachname" type="text" autocomplete="family-name" required></div>
+            <div class="field"><label for="geb">Geburtsdatum</label><input id="geb" name="1000039_attr_1717704398941" data-label="Geburtsdatum" type="date" autocomplete="bday" required></div>
+            <div class="field"><label for="beruf">Beruf</label><input id="beruf" name="1000039_attr_1717704565159" data-label="Beruf" type="text" autocomplete="organization-title" required></div>
+            <div class="field full"><label for="adresse">Straße und Hausnummer</label><input id="adresse" name="1000039_attr_1717704619604" data-label="Adresse" type="text" autocomplete="street-address" required></div>
+            <div class="field"><label for="plz">PLZ und Ort</label><input id="plz" name="1000039_attr_1717704651229" data-label="PLZ / Ort" type="text" autocomplete="postal-code" required></div>
+            <div class="field"><label for="staat">Staatsangehörigkeit</label><input id="staat" name="1000039_attr_1717704587215" data-label="Staatsangehörigkeit" type="text" autocomplete="country-name" required></div>
+            <div class="field full">
+              <span class="label" id="fam-label">Familienstand</span>
+              <div class="chips" role="radiogroup" aria-labelledby="fam-label">
+                <label><input type="radio" name="1000039_attr_1717704445222" data-label="Familienstand" value="ledig" required><span>ledig</span></label>
+                <label><input type="radio" name="1000039_attr_1717704445222" data-label="Familienstand" value="verheiratet"><span>verheiratet</span></label>
+                <label><input type="radio" name="1000039_attr_1717704445222" data-label="Familienstand" value="geschieden"><span>geschieden</span></label>
+                <label><input type="radio" name="1000039_attr_1717704445222" data-label="Familienstand" value="verwitwet"><span>verwitwet</span></label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="num">2</span>Kontakt</legend>
+          <div class="fields">
+            <div class="field"><label for="email">E-Mail</label><input id="email" name="1000039_col_3" data-label="E-Mail" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="tel">Telefonnummer</label><input id="tel" name="1000039_attr_1717704704593" data-label="Telefon" type="tel" autocomplete="tel" required></div>
+            <div class="field full"><label for="mit">Mitpächterin / Mitpächter <span class="opt">(falls vorhanden)</span></label><input id="mit" name="1000039_attr_1717704842818" data-label="Mitpächter/in" type="text"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="num">3</span>Parzelle &amp; Gartenvereine</legend>
+          <div class="fields">
+            <div class="field full">
+              <label for="abl">Welchen Ablösebetrag würden Sie bezahlen? (€)</label>
+              <input id="abl" name="1000039_attr_1717704934156" data-label="Ablösebetrag (€)" type="number" min="0" step="100" inputmode="numeric" required>
+              <div class="hint">Diese Angabe ist nur ein Hinweis, bis zu welchem Ablösebetrag wir Ihnen eine Parzelle anbieten können.</div>
+            </div>
+            <div class="field full">
+              <label class="check"><input type="checkbox" name="1000039_attr_1717705021229" value="Ja" data-label="Ich/Partner derzeit Mitglied eines Gartenvereins" data-reveals="r-aktuell">Ich oder mein Partner ist Mitglied eines Gartenvereins</label>
+              <div class="reveal-field field" id="r-aktuell"><label for="verein">Name des Gartenvereins</label><input id="verein" name="1000039_attr_1717705084188" data-label="Name des Gartenvereins" type="text"></div>
+            </div>
+            <div class="field full">
+              <label class="check"><input type="checkbox" name="1000039_attr_1717705140966" value="Ja" data-label="Ich/Partner war früher Mitglied eines Gartenvereins" data-reveals="r-frueher">Ich oder mein Partner war früher Mitglied eines Gartenvereins</label>
+              <div class="reveal-field field" id="r-frueher">
+                <span class="label" id="aus-label">Warum sind Sie dort ausgeschieden?</span>
+                <div class="chips" role="radiogroup" aria-labelledby="aus-label">
+                  <label><input type="radio" name="1000039_attr_1717705168499" data-label="Ausgeschieden wegen" value="Freiwillig"><span>freiwillig</span></label>
+                  <label><input type="radio" name="1000039_attr_1717705168499" data-label="Ausgeschieden wegen" value="Ausschluss"><span>Ausschluss</span></label>
+                  <label><input type="radio" name="1000039_attr_1717705168499" data-label="Ausgeschieden wegen" value="Vereinsauflösung"><span>Vereinsauflösung</span></label>
+                </div>
+              </div>
+            </div>
+            <div class="field full"><label for="bem">Bemerkung <span class="opt">(optional)</span></label><textarea id="bem" name="1000039_attr_1717248142884" data-label="Bemerkung"></textarea></div>
+          </div>
+        </fieldset>
+
+        <label class="check" style="font-weight:400; font-size:.95rem">
+          <input type="checkbox" id="datenschutz" required>
+          <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meines Aufnahmeansuchens gespeichert und verwendet werden. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span>
+        </label>
+
+        <div class="form-actions">
+          <button class="btn" type="submit">Ansuchen absenden
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <div class="form-status" role="status" aria-live="polite"></div>
+      </form>

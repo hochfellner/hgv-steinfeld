@@ -107,7 +107,8 @@
       const r = bg.parentElement.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight) return;
       const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-      bg.style.transform = `translate3d(0, ${p * -60}px, 0)`;
+      const y = bg.classList.contains("band__bg--top") ? Math.min(0, p * -60) : p * -60; // oben nichts abschneiden
+      bg.style.transform = `translate3d(0, ${y}px, 0)`;
     });
     addEventListener("scroll", () => requestAnimationFrame(par), { passive: true });
     par();
@@ -226,7 +227,7 @@
           `DTSTART;TZID=Europe/Vienna:${icsDate(t.s)}`,
           `DTEND;TZID=Europe/Vienna:${icsDate(t.e)}`,
           `SUMMARY:${icsEsc(t.titel)} – Heimgarten Steinfeld`,
-          `LOCATION:${icsEsc((t.ort ? t.ort + ", " : "") + "Eckertstraße 9, 8020 Graz")}`,
+          `LOCATION:${icsEsc(/Eckertstra/.test(t.ort || "") ? t.ort + ", 8020 Graz" : (t.ort ? t.ort + ", " : "") + "Eckertstraße 9, 8020 Graz")}`,
           `DESCRIPTION:${icsEsc(t.text)}`,
           "END:VEVENT", "END:VCALENDAR"
         ].join("\r\n");
@@ -248,36 +249,35 @@
       cb.addEventListener("change", sync); sync();
     });
     const status = $(".form-status", form);
+    const geladen = Date.now();
+    // Zurück-Taste nach dem Absenden: Knopf wieder freigeben
+    addEventListener("pageshow", () => { $("button[type=submit]", form).disabled = false; status.textContent = ""; });
     form.addEventListener("submit", async e => {
       e.preventDefault();
       if (!form.reportValidity()) return;
-      const data = new FormData(form);
-      const endpoint = form.dataset.endpoint;
       const btn = $("button[type=submit]", form);
-      if (endpoint) {
-        // Versand über einen Formular-Dienst (z. B. Formspree / Web3Forms)
+      if (form.hasAttribute("data-clubdesk")) {
+        // Direkt an das ClubDesk-Formular senden; ClubDesk zeigt danach die Bestätigung.
+        // ClubDesk erwartet diesen Prüfwert (setzt ihn selbst per Script nach 3 Sekunden).
         btn.disabled = true;
-        try {
-          const r = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
-          if (!r.ok) throw new Error(r.status);
-          form.reset();
-          status.className = "form-status ok";
-          status.textContent = "Vielen Dank! Ihr Aufnahmeansuchen ist bei uns eingelangt. Unser Obmann meldet sich bei Ihnen, um einen Besichtigungstermin zu vereinbaren.";
-        } catch {
-          status.className = "form-status err";
-          status.textContent = "Das Senden hat leider nicht geklappt. Bitte versuchen Sie es später noch einmal oder schreiben Sie uns direkt an hgv-steinfeld@gmx.at.";
-        } finally { btn.disabled = false; }
+        status.className = "form-status ok";
+        status.textContent = "Ihr Ansuchen wird gesendet …";
+        const warten = 3200 - (Date.now() - geladen);
+        if (warten > 0) await new Promise(r => setTimeout(r, warten));
+        form.elements["1000039_col_024"].value = "1000039_val_024";
+        HTMLFormElement.prototype.submit.call(form);
+        return;
       } else {
         // Ohne Formular-Dienst: fertige E-Mail im E-Mail-Programm öffnen
         const lines = [];
         $$("[name]", form).forEach(el => {
-          if (el.disabled || el.name.startsWith("_")) return;
+          if (el.disabled || el.type === "hidden" || !el.dataset.label) return;
           if ((el.type === "radio" || el.type === "checkbox") && !el.checked) return;
           const label = el.dataset.label || el.name;
           const val = el.type === "checkbox" ? "ja" : el.value.trim();
           if (val) lines.push(`${label}: ${val}`);
         });
-        const name = `${data.get("Vorname") || ""} ${data.get("Nachname") || ""}`.trim();
+        const name = `${form.elements["1000039_col_1"].value} ${form.elements["1000039_col_2"].value}`.trim();
         const body = `Sehr geehrter Vorstand,\n\nich ersuche um Aufnahme in den Verein „Heimgarten Steinfeld“ und um Zuweisung einer Gartenparzelle.\n\n${lines.join("\n")}\n\nMit freundlichen Grüßen\n${name}`;
         location.href = `mailto:hgv-steinfeld@gmx.at?subject=${encodeURIComponent("Aufnahmeansuchen – " + name)}&body=${encodeURIComponent(body)}`;
         status.className = "form-status ok";
@@ -288,4 +288,18 @@
 
   /* Jahr im Footer --------------------------------------------------------- */
   $$("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
+  // OpenStreetMap-Karte erst nach Klick laden (keine Verbindung zu Dritten ohne Zustimmung)
+  const osm = document.querySelector("[data-osm]");
+  if (osm) {
+    osm.querySelector("[data-osm-laden]").addEventListener("click", () => {
+      const lat = 47.0680, lon = 15.4068;
+      const bbox = [lon - 0.0045, lat - 0.0016, lon + 0.0045, lat + 0.0016].join(",");
+      osm.innerHTML =
+        '<iframe title="Lageplan: Heimgarten Steinfeld, Eckertstraße 9, 8020 Graz" loading="lazy" ' +
+        'src="https://www.openstreetmap.org/export/embed.html?bbox=' + bbox + '&layer=mapnik&marker=' + lat + ',' + lon + '"></iframe>' +
+        '<div class="osm__quelle">Karte: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>-Mitwirkende · ' +
+        '<a href="https://www.openstreetmap.org/?mlat=' + lat + '&mlon=' + lon + '#map=17/' + lat + '/' + lon + '" rel="noopener">Größere Karte</a></div>';
+      osm.style.gridTemplateRows = "1fr auto";
+    });
+  }
 })();

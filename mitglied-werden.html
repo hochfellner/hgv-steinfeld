@@ -45,7 +45,7 @@
     <div class="wrap">
       <span class="eyebrow">Mitglied werden</span>
       <h1 style="font-size: clamp(2.4rem, 5vw, 4rem)">Ihr Aufnahmeansuchen</h1>
-      <p>Sie haben Interesse an einer Parzelle in unserer Heimgartenanlage? Füllen Sie bitte das folgende Formular aus – unser Obmann meldet sich bei Ihnen und vereinbart einen Besichtigungstermin.</p>
+      <p>Sie haben Interesse an einer Parzelle in unserer Heimgartenanlage? Stellen Sie Ihr Ansuchen online – unser Obmann meldet sich bei Ihnen und vereinbart einen Besichtigungstermin.</p>
     </div>
   </section>
 
@@ -53,85 +53,27 @@
     <div class="wrap form-layout">
 
       <!--
-        FORMULAR-VERSAND:
-        Ohne Eintrag in data-endpoint öffnet sich beim Absenden das E-Mail-Programm
-        mit dem fertig ausgefüllten Ansuchen (an hgv-steinfeld@gmx.at).
-        Für einen direkten Versand ohne E-Mail-Programm hier die Adresse eines
-        Formular-Dienstes eintragen, z. B.  data-endpoint="https://formspree.io/f/XXXXXXX"
-        (siehe README.md).
+        ANSUCHEN: Das Online-Ansuchen läuft über das ClubDesk-Formular (im Design dieser Seite,
+        siehe _werkzeuge/clubdesk-design.css). Die Ansuchen landen in ClubDesk unter
+        Dokumente → Vorstand → Aufnahmeansuchen.
       -->
-      <form class="form-card" id="aufnahme" data-endpoint="" novalidate>
-        <input type="hidden" name="_subject" value="Neues Aufnahmeansuchen über hgv-steinfeld.at">
-
-        <fieldset>
-          <legend><span class="num">1</span>Antragstellerin / Antragsteller</legend>
-          <div class="fields">
-            <div class="field"><label for="vorname">Vorname</label><input id="vorname" name="Vorname" data-label="Vorname" type="text" autocomplete="given-name" required></div>
-            <div class="field"><label for="nachname">Nachname</label><input id="nachname" name="Nachname" data-label="Nachname" type="text" autocomplete="family-name" required></div>
-            <div class="field"><label for="geb">Geburtsdatum</label><input id="geb" name="Geburtsdatum" data-label="Geburtsdatum" type="date" autocomplete="bday" required></div>
-            <div class="field"><label for="beruf">Beruf</label><input id="beruf" name="Beruf" data-label="Beruf" type="text" autocomplete="organization-title" required></div>
-            <div class="field full"><label for="adresse">Straße und Hausnummer</label><input id="adresse" name="Adresse" data-label="Adresse" type="text" autocomplete="street-address" required></div>
-            <div class="field"><label for="plz">PLZ und Ort</label><input id="plz" name="PLZ Ort" data-label="PLZ / Ort" type="text" autocomplete="postal-code" required></div>
-            <div class="field"><label for="staat">Staatsangehörigkeit</label><input id="staat" name="Staatsangehoerigkeit" data-label="Staatsangehörigkeit" type="text" autocomplete="country-name" required></div>
-            <div class="field full">
-              <span class="label" id="fam-label">Familienstand</span>
-              <div class="chips" role="radiogroup" aria-labelledby="fam-label">
-                <label><input type="radio" name="Familienstand" data-label="Familienstand" value="ledig" required><span>ledig</span></label>
-                <label><input type="radio" name="Familienstand" data-label="Familienstand" value="verheiratet"><span>verheiratet</span></label>
-                <label><input type="radio" name="Familienstand" data-label="Familienstand" value="geschieden"><span>geschieden</span></label>
-                <label><input type="radio" name="Familienstand" data-label="Familienstand" value="verwitwet"><span>verwitwet</span></label>
-              </div>
-            </div>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend><span class="num">2</span>Kontakt</legend>
-          <div class="fields">
-            <div class="field"><label for="email">E-Mail</label><input id="email" name="email" data-label="E-Mail" type="email" autocomplete="email" required></div>
-            <div class="field"><label for="tel">Telefonnummer</label><input id="tel" name="Telefon" data-label="Telefon" type="tel" autocomplete="tel" required></div>
-            <div class="field full"><label for="mit">Mitpächterin / Mitpächter <span class="opt">(falls vorhanden)</span></label><input id="mit" name="Mitpaechter" data-label="Mitpächter/in" type="text"></div>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend><span class="num">3</span>Parzelle &amp; Gartenvereine</legend>
-          <div class="fields">
-            <div class="field full">
-              <label for="abl">Welchen Ablösebetrag würden Sie bezahlen? (€)</label>
-              <input id="abl" name="Abloesebetrag" data-label="Ablösebetrag (€)" type="number" min="0" step="100" inputmode="numeric" required>
-              <div class="hint">Diese Angabe ist nur ein Hinweis, bis zu welchem Ablösebetrag wir Ihnen eine Parzelle anbieten können.</div>
-            </div>
-            <div class="field full">
-              <label class="check"><input type="checkbox" name="Aktuell Mitglied" data-label="Ich/Partner derzeit Mitglied eines Gartenvereins" data-reveals="r-aktuell">Ich oder mein Partner ist Mitglied eines Gartenvereins</label>
-              <div class="reveal-field field" id="r-aktuell"><label for="verein">Name des Gartenvereins</label><input id="verein" name="Gartenverein" data-label="Name des Gartenvereins" type="text"></div>
-            </div>
-            <div class="field full">
-              <label class="check"><input type="checkbox" name="Frueher Mitglied" data-label="Ich/Partner war früher Mitglied eines Gartenvereins" data-reveals="r-frueher">Ich oder mein Partner war früher Mitglied eines Gartenvereins</label>
-              <div class="reveal-field field" id="r-frueher">
-                <span class="label" id="aus-label">Warum sind Sie dort ausgeschieden?</span>
-                <div class="chips" role="radiogroup" aria-labelledby="aus-label">
-                  <label><input type="radio" name="Ausgeschieden" data-label="Ausgeschieden wegen" value="freiwillig"><span>freiwillig</span></label>
-                  <label><input type="radio" name="Ausgeschieden" data-label="Ausgeschieden wegen" value="Ausschluss"><span>Ausschluss</span></label>
-                  <label><input type="radio" name="Ausgeschieden" data-label="Ausgeschieden wegen" value="Vereinsauflösung"><span>Vereinsauflösung</span></label>
-                </div>
-              </div>
-            </div>
-            <div class="field full"><label for="bem">Bemerkung <span class="opt">(optional)</span></label><textarea id="bem" name="Bemerkung" data-label="Bemerkung"></textarea></div>
-          </div>
-        </fieldset>
-
-        <label class="check" style="font-weight:400; font-size:.95rem">
-          <input type="checkbox" name="_datenschutz" required>
-          <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meines Aufnahmeansuchens gespeichert und verwendet werden. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span>
-        </label>
-
-        <div class="form-actions">
-          <button class="btn" type="submit">Ansuchen absenden
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div class="form-card apply-card">
+        <span class="eyebrow">Online-Ansuchen</span>
+        <h2>Ansuchen in wenigen Minuten stellen</h2>
+        <p>Das Formular fragt nach:</p>
+        <ul class="checklist">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span>Namen, Geburtsdatum, Adresse und Staatsangehörigkeit</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span>Familienstand, Beruf, E-Mail und Telefonnummer</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span>Mitpächterin oder Mitpächter (falls vorhanden)</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span>bis zu welchem Ablösebetrag Sie eine Parzelle übernehmen würden</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span>ob Sie jetzt oder früher Mitglied eines Gartenvereins waren</span></li>
+        </ul>
+        <div class="form-actions" style="margin-top: 2rem">
+          <a class="btn" href="https://hgvsteinfeld.clubdesk.com/mitglied_werden">Zum Online-Ansuchen
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <div class="form-status" role="status" aria-live="polite"></div>
-      </form>
+        <p class="hint" style="font-size:.88rem; color: var(--muted); margin-top: 1rem">Das Formular wird von unserer Vereinsverwaltung ClubDesk bereitgestellt. Ihre Angaben werden dort verschlüsselt übertragen und gespeichert. Wir verwenden sie ausschließlich zur Bearbeitung Ihres Ansuchens – Näheres in unserer <a href="datenschutz.html#aufnahmeansuchen">Datenschutzerklärung</a>.</p>
+      </div>
 
       <aside class="aside-card">
         <h3>So geht's weiter</h3>
@@ -141,9 +83,8 @@
           <li>Sobald eine passende Parzelle frei wird, bieten wir sie Ihnen an.</li>
         </ol>
         <p style="font-size:.92rem; color: rgba(255,255,255,.75)">Wegen der großen Nachfrage kann es leider zu längeren Wartezeiten bis zur Vergabe einer Parzelle kommen.</p>
-        <h3 style="font-size:1.1rem; margin-top:1.6rem">Lieber auf Papier?</h3>
+        <h3 style="font-size:1.1rem; margin-top:1.6rem">Gut zu wissen</h3>
         <ul class="docs">
-          <li><a href="assets/docs/aufnahmeansuchen.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg><span>Aufnahmeansuchen</span><small>PDF</small></a></li>
           <li><a href="assets/docs/gartenordnung.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg><span>Gartenordnung</span><small>PDF</small></a></li>
           <li><a href="assets/docs/statuten-2024.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg><span>Statuten</span><small>PDF</small></a></li>
         </ul>
