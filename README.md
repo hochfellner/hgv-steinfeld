@@ -39,7 +39,7 @@ Vergangene Termine blendet die Seite automatisch aus. Jeder Termin hat einen Kno
    cd neue-website
    git init && git add . && git commit -m "Neue Webseite"
    git branch -M main
-   git remote add origin git@github.com:<BENUTZER>/hgv-steinfeld.git
+   git remote add origin https://github.com/hochfellner/hgv-steinfeld.git
    git push -u origin main
    ```
 3. Im Repository unter **Settings → Pages**: Source „Deploy from a branch“, Branch `main`, Ordner `/ (root)`.
@@ -55,7 +55,7 @@ Webseite und E-Mail laufen über **getrennte DNS-Einträge**:
 | A | `@` | 185.199.109.153 | Webseite (GitHub) |
 | A | `@` | 185.199.110.153 | Webseite (GitHub) |
 | A | `@` | 185.199.111.153 | Webseite (GitHub) |
-| CNAME | `www` | `<BENUTZER>.github.io` | Webseite (GitHub) |
+| CNAME | `www` | `hochfellner.github.io` | Webseite (GitHub) |
 | MX / TXT | `@` | **unverändert lassen** | E-Mail über ClubDesk |
 
 So gehen Sie vor:
@@ -66,6 +66,16 @@ So gehen Sie vor:
 3. Die Umstellung kann bis zu 24–48 Stunden dauern. Danach eine Test-Mail an die Vereinsadresse schicken.
 
 Tipp: Vor der Umstellung einen Screenshot der bestehenden DNS-Einträge machen.
+
+**Ist-Stand (geprüft am 2. 12. 2026):** Die Nameserver der Domain sind `ns1–3.dns-zonen.ch`, also die von ClubDesk.
+Die DNS-Einträge werden deshalb **in ClubDesk** geändert, nicht beim Registrar. Es sei denn, man wechselt die Nameserver.
+
+| Typ | Name | Wert heute |
+|---|---|---|
+| A | `@` | 5.148.169.160 (ClubDesk-Webseite) → wird ersetzt |
+| CNAME | `www` | hgv-steinfeld.at → wird `hochfellner.github.io` |
+| MX | `@` | 1 mx0.clubdesk.com, 1 mx1.clubdesk.com → **bleibt** |
+| TXT | `@` | v=spf1 redirect=_spf.clubdesk.com → **bleibt** |
 
 ## Aufnahmeansuchen: Versand
 
