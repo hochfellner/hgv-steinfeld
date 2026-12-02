@@ -112,7 +112,6 @@ def vorstand():
         name = schoener_name(html.unescape(re.sub("<[^>]+>", "", n)).strip())
         rolle = html.unescape(re.sub("<[^>]+>", "", r)).strip()
         rolle = re.sub(r"\s*\(Vorstand\)\s*$", "", rolle)
-        rolle = re.sub(r"-Stv\.?$", "-Stellvertretung", rolle)   # "Kassier-Stv." -> "Kassier-Stellvertretung"
         kuerzel = "".join(w[0] for w in name.split()[:1] + name.split()[-1:]).upper()
         zeilen.append(
             f'      <div class="person"><div class="person__avatar" aria-hidden="true">{html.escape(kuerzel)}</div>'
