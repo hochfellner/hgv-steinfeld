@@ -33,6 +33,8 @@ Eine GitHub Action (`.github/workflows/clubdesk.yml`, Skript `_werkzeuge/clubdes
   Titel, Zeit, Ort und **Beschreibung** werden in ClubDesk gepflegt. Ohne Ort steht „Vereinshaus, Eckertstraße 9“.
 - übernimmt den **Vorstand** (Kontaktliste auf der ClubDesk-Startseite) in `index.html`,
   zwischen `<!-- CLUBDESK:VORSTAND -->` und `<!-- /CLUBDESK:VORSTAND -->`. Die Funktionsbezeichnungen kommen so, wie sie in ClubDesk stehen.
+  Die **Vereins-E-Mail** (`vorname.nachname@hgv-steinfeld.at`) wird mitübernommen, wenn sie im ClubDesk-Block „Kontakt-Liste“
+  als Feld „E-Mail Verein“ angezeigt wird. Übernommen werden nur Adressen mit `@hgv-steinfeld.at`, nie private Adressen.
 - prüft, ob das **ClubDesk-Aufnahmeformular** noch dieselben Felder hat, an die `mitglied-werden.html` sendet.
 
 Schlägt etwas fehl, schickt GitHub eine E-Mail. Dann sind die alten Daten weiter online, es wird nichts gelöscht.
@@ -53,7 +55,8 @@ Die ClubDesk-Adresse ist `https://hgvsteinfeld.clubdesk.com`. Abweichend lässt 
    ```
 3. Im Repository unter **Settings → Pages**: Source „GitHub Actions“. Der Workflow `.github/workflows/clubdesk.yml`
    veröffentlicht die Seite bei jeder Änderung und täglich nach dem ClubDesk-Abgleich (ohne `_werkzeuge/` und README).
-4. Unter **Custom domain** steht dann `hgv-steinfeld.at` (aus der Datei `CNAME`). Nach der DNS-Umstellung **Enforce HTTPS** aktivieren.
+4. Unter **Custom domain** `hgv-steinfeld.at` eintragen. Bei Veröffentlichung über GitHub Actions reicht die Datei `CNAME` dafür nicht.
+   Nach der DNS-Umstellung **Enforce HTTPS** aktivieren.
 
 ## Domain: Webseite bei GitHub, E-Mail weiter über ClubDesk
 

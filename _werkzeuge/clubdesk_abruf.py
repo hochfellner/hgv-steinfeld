@@ -100,41 +100,36 @@ def schoener_name(n):
                     for w in n.split())
 
 
-# Vereins-E-Mail-Adressen (ClubDesk-Feld „E-Mail Verein“, leitet an die private Adresse weiter).
-# Die öffentliche ClubDesk-Seite zeigt sie nicht, daher stehen sie hier.
-# Neues Vorstandsmitglied: Zeile ergänzen (Name so, wie er auf der Webseite steht).
-# Fehlt jemand, erscheint bei ihm einfach keine Adresse.
-VEREINS_MAIL = {
-    "Ernst Zechner": "ernst.zechner@hgv-steinfeld.at",
-    "Stefan Peserl": "stefan.peserl@hgv-steinfeld.at",
-    "Heimo Scheikl": "heimo.scheikl@hgv-steinfeld.at",
-    "Renate Braunegg": "renate.braunegg@hgv-steinfeld.at",
-    "Wolfgang Horvath": "wolfgang.horvath@hgv-steinfeld.at",
-    "Claudia Zechner": "claudia.zechner@hgv-steinfeld.at",
-    "Walter Hochfellner": "walter.hochfellner@hgv-steinfeld.at",
-    "Christian Skaper": "christian.skaper@hgv-steinfeld.at",
-}
+VEREINS_DOMAIN = "hgv-steinfeld.at"
 
 
 def vorstand():
     print("Vorstand …")
     seite = laden(CLUBDESK_URL + VORSTAND_PFAD)
-    namen = re.findall(r'cd-tile-v-main-heading">(.*?)</div>', seite, re.S)
-    rollen = re.findall(r'cd-tile-v-main-subheading">(.*?)</div>', seite, re.S)
-    if not namen or len(namen) != len(rollen):
-        raise RuntimeError(f"Vorstandsliste nicht gefunden auf {CLUBDESK_URL + VORSTAND_PFAD}")
+    # Jede Kachel einzeln: Name, Funktion und (falls angezeigt) die Vereins-E-Mail.
+    kacheln = re.split(r'class="cd-tile-v-box', seite)[1:]
     zeilen = []
-    for n, r in zip(namen, rollen):
-        name = schoener_name(html.unescape(re.sub("<[^>]+>", "", n)).strip())
-        rolle = html.unescape(re.sub("<[^>]+>", "", r)).strip()
-        rolle = re.sub(r"\s*\(Vorstand\)\s*$", "", rolle)
+    for k in kacheln:
+        n = re.search(r'cd-tile-v-main-heading">(.*?)</div>', k, re.S)
+        r = re.search(r'cd-tile-v-main-subheading">(.*?)</div>', k, re.S)
+        if not n or not r:
+            continue
+        name = schoener_name(html.unescape(re.sub("<[^>]+>", "", n.group(1))).strip())
+        rolle = html.unescape(re.sub("<[^>]+>", "", r.group(1))).strip()
+        # ClubDesk hängt die Gruppen in Klammern an: "Kassier (Vorstand)", "Rechnungsprüfer (Vorstand, …)"
+        rolle = re.sub(r"\s*\([^()]*\)\s*$", "", rolle)
+        # Nur Vereinsadressen übernehmen, niemals private Adressen.
+        m = re.search(r"mailto:([A-Za-z0-9._%+-]+@" + re.escape(VEREINS_DOMAIN) + r")\b", k)
+        mail = m.group(1).lower() if m else ""
         kuerzel = "".join(w[0] for w in name.split()[:1] + name.split()[-1:]).upper()
         zeilen.append(
             f'      <div class="person"><div class="person__avatar" aria-hidden="true">{html.escape(kuerzel)}</div>'
             f'<div><div class="person__name">{html.escape(name)}</div>'
             f'<div class="person__role">{html.escape(rolle)}</div>'
-            + (f'<a class="person__mail" href="mailto:{mail}">{mail}</a>' if (mail := VEREINS_MAIL.get(name, "")) else "")
+            + (f'<a class="person__mail" href="mailto:{mail}">{mail}</a>' if mail else "")
             + '</div></div>')
+    if not zeilen:
+        raise RuntimeError(f"Vorstandsliste nicht gefunden auf {CLUBDESK_URL + VORSTAND_PFAD}")
     datei = ROOT / "index.html"
     alt = datei.read_text(encoding="utf-8")
     muster = re.compile(r"(<!-- CLUBDESK:VORSTAND -->\n).*?(\n\s*<!-- /CLUBDESK:VORSTAND -->)", re.S)
