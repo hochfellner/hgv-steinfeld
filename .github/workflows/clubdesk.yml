@@ -52,11 +52,11 @@ jobs:
         run: |
           mkdir _site
           rsync -a --exclude '.git' --exclude '.github' --exclude '_werkzeuge' --exclude '_site' --exclude 'README.md' ./ _site/
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       - name: Fehler beim ClubDesk-Abgleich melden
         if: steps.abruf.outcome == 'failure'
