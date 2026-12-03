@@ -279,9 +279,9 @@
         });
         const name = `${form.elements["1000039_col_1"].value} ${form.elements["1000039_col_2"].value}`.trim();
         const body = `Sehr geehrter Vorstand,\n\nich ersuche um Aufnahme in den Verein „Heimgarten Steinfeld“ und um Zuweisung einer Gartenparzelle.\n\n${lines.join("\n")}\n\nMit freundlichen Grüßen\n${name}`;
-        location.href = `mailto:hgv-steinfeld@gmx.at?subject=${encodeURIComponent("Aufnahmeansuchen – " + name)}&body=${encodeURIComponent(body)}`;
+        location.href = `mailto:info@hgv-steinfeld.at?subject=${encodeURIComponent("Aufnahmeansuchen – " + name)}&body=${encodeURIComponent(body)}`;
         status.className = "form-status ok";
-        status.textContent = "Ihr E-Mail-Programm öffnet sich mit dem ausgefüllten Ansuchen – bitte dort nur noch auf „Senden“ klicken. Falls sich nichts öffnet, schreiben Sie uns bitte an hgv-steinfeld@gmx.at.";
+        status.textContent = "Ihr E-Mail-Programm öffnet sich mit dem ausgefüllten Ansuchen – bitte dort nur noch auf „Senden“ klicken. Falls sich nichts öffnet, schreiben Sie uns bitte an info@hgv-steinfeld.at.";
       }
     });
   }
