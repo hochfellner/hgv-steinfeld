@@ -100,6 +100,19 @@ def schoener_name(n):
                     for w in n.split())
 
 
+VEREINS_DOMAIN = "hgv-steinfeld.at"
+
+
+def funktions_adresse(rolle):
+    # "Schriftführer-Stv." -> "schriftfuehrer-stv@hgv-steinfeld.at"
+    # Die Adresse muss in ClubDesk als Gruppe mit genau dieser Id angelegt sein (Weiterleitung).
+    s = rolle.lower()
+    for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
+        s = s.replace(a, b)
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return f"{s}@{VEREINS_DOMAIN}" if s else ""
+
+
 def vorstand():
     print("Vorstand …")
     seite = laden(CLUBDESK_URL + VORSTAND_PFAD)
@@ -116,7 +129,9 @@ def vorstand():
         zeilen.append(
             f'      <div class="person"><div class="person__avatar" aria-hidden="true">{html.escape(kuerzel)}</div>'
             f'<div><div class="person__name">{html.escape(name)}</div>'
-            f'<div class="person__role">{html.escape(rolle)}</div></div></div>')
+            f'<div class="person__role">{html.escape(rolle)}</div>'
+            + (f'<a class="person__mail" href="mailto:{mail}">{mail}</a>' if (mail := funktions_adresse(rolle)) else "")
+            + '</div></div>')
     datei = ROOT / "index.html"
     alt = datei.read_text(encoding="utf-8")
     muster = re.compile(r"(<!-- CLUBDESK:VORSTAND -->\n).*?(\n\s*<!-- /CLUBDESK:VORSTAND -->)", re.S)
