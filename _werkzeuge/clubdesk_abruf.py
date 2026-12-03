@@ -100,17 +100,20 @@ def schoener_name(n):
                     for w in n.split())
 
 
-VEREINS_DOMAIN = "hgv-steinfeld.at"
-
-
-def funktions_adresse(rolle):
-    # "Schriftführer-Stv." -> "schriftfuehrer-stv@hgv-steinfeld.at"
-    # Die Adresse muss in ClubDesk als Gruppe mit genau dieser Id angelegt sein (Weiterleitung).
-    s = rolle.lower()
-    for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
-        s = s.replace(a, b)
-    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
-    return f"{s}@{VEREINS_DOMAIN}" if s else ""
+# Vereins-E-Mail-Adressen (ClubDesk-Feld „E-Mail Verein“, leitet an die private Adresse weiter).
+# Die öffentliche ClubDesk-Seite zeigt sie nicht, daher stehen sie hier.
+# Neues Vorstandsmitglied: Zeile ergänzen (Name so, wie er auf der Webseite steht).
+# Fehlt jemand, erscheint bei ihm einfach keine Adresse.
+VEREINS_MAIL = {
+    "Ernst Zechner": "ernst.zechner@hgv-steinfeld.at",
+    "Stefan Peserl": "stefan.peserl@hgv-steinfeld.at",
+    "Heimo Scheikl": "heimo.scheikl@hgv-steinfeld.at",
+    "Renate Braunegg": "renate.braunegg@hgv-steinfeld.at",
+    "Wolfgang Horvath": "wolfgang.horvath@hgv-steinfeld.at",
+    "Claudia Zechner": "claudia.zechner@hgv-steinfeld.at",
+    "Walter Hochfellner": "walter.hochfellner@hgv-steinfeld.at",
+    "Christian Skaper": "christian.skaper@hgv-steinfeld.at",
+}
 
 
 def vorstand():
@@ -130,7 +133,7 @@ def vorstand():
             f'      <div class="person"><div class="person__avatar" aria-hidden="true">{html.escape(kuerzel)}</div>'
             f'<div><div class="person__name">{html.escape(name)}</div>'
             f'<div class="person__role">{html.escape(rolle)}</div>'
-            + (f'<a class="person__mail" href="mailto:{mail}">{mail}</a>' if (mail := funktions_adresse(rolle)) else "")
+            + (f'<a class="person__mail" href="mailto:{mail}">{mail}</a>' if (mail := VEREINS_MAIL.get(name, "")) else "")
             + '</div></div>')
     datei = ROOT / "index.html"
     alt = datei.read_text(encoding="utf-8")
