@@ -419,6 +419,9 @@ em.accent { font-style: italic; color: var(--brand); }
 .person:nth-child(4n+4) .person__avatar { background: #d8ebe5; }
 .person__name { font-weight: 600; line-height: 1.25; }
 .person__role { font-size: .88rem; color: var(--muted); }
+.person > div:last-child { min-width: 0; }
+.person__mail { display: block; margin-top: .25rem; font-size: .82rem; color: var(--brand); overflow-wrap: anywhere; }
+.person__mail:hover { text-decoration: underline; }
 .contact-strip { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: 2.2rem; }
 
 /* CTA --------------------------------------------------------------------- */
