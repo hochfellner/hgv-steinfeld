@@ -5,7 +5,7 @@ Ausgabe in _werkzeuge/clubdesk-nachbau/:
   teil-*.html   HTML-Blöcke für die ClubDesk-Seite „Willkommen“ (Reihenfolge = Dateiname)
   hgv.css       Design der neuen Seite, eingeschlossen in .hgv (stört ClubDesk-eigene Seiten nicht)
   hgv.js        Diashow, Einblenden, Jahreszeiten, Lightbox, Karte
-  lightbox.html kommt mit hgv.js in das Code-Fragment „BODY-Ende“
+  body-ende.html Fußzeile und Lightbox, kommt mit hgv.js in das Code-Fragment „BODY-Ende“
   upload.txt    Dateien, die in ClubDesk unter Web-Dateien hochgeladen werden müssen
 
 ClubDesk liefert hochgeladene Web-Dateien unter /clubdesk/wwwfiles/<name> aus.
@@ -128,7 +128,10 @@ html { overflow-x: clip; }
 .cd-block:has(> .cd-block-content > .hgv), .cd-section:has(.hgv) { overflow: visible !important; }
 .cd-section:has(.hgv) { overflow-x: clip !important; }
 /* volle Breite: Abschnitte brechen aus der ClubDesk-Spalte aus */
-.hgv > section { width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+.hgv > section, .hgv > footer { width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+/* eigene Fußzeile (aus BODY-Ende) statt der ClubDesk-Fußzeile */
+body:has(.hgv > .site-footer) .main > footer { display: none !important; }
+.hgv > .site-footer { margin-top: 0; }
 .hgv .hero { min-height: min(86svh, 860px); }
 .hgv .hero__content { padding-top: 5rem; }
 .hgv .polaroids { top: 6rem; }
@@ -294,9 +297,17 @@ def main():
         html = '<div class="hgv">\n' + "\n\n".join(teile) + "\n</div>\n"
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
             f.write(pfade(html))
+    # Fußzeile der neuen Seite: kommt mit der Lightbox in „BODY-Ende“ (gilt für alle Seiten);
+    # die ClubDesk-eigene Fußzeile wird per CSS ausgeblendet.
+    fuss = re.search(r'<footer class="site-footer">.*?</footer>', index, re.S).group(0)
+    fuss = fuss.replace('href="./"', 'href="/"').replace('href="#', 'href="/#')
+    sym = lesen("assets/img/logo-symbol.svg")
+    vb = re.search(r'<symbol id="logo" viewBox="([^"]+)">(.*)</symbol>', sym, re.S)
+    fuss = fuss.replace('<svg class="brand__logo" aria-hidden="true"><use href="assets/img/logo-symbol.svg#logo"/></svg>',
+                        f'<svg class="brand__logo" viewBox="{vb.group(1)}" aria-hidden="true">{vb.group(2)}</svg>')
     lb = re.search(r'<div class="lightbox".*?\n</div>', index, re.S).group(0)
-    with open(os.path.join(OUT, "lightbox.html"), "w", encoding="utf-8") as f:
-        f.write('<div class="hgv">\n' + lb + "\n</div>\n")
+    with open(os.path.join(OUT, "body-ende.html"), "w", encoding="utf-8") as f:
+        f.write(pfade('<div class="hgv">\n' + fuss + "\n" + lb + "\n</div>\n"))
     css = css_bauen()
     with open(os.path.join(OUT, "hgv.css"), "w", encoding="utf-8") as f:
         f.write(css)

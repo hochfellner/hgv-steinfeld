@@ -965,7 +965,10 @@ html { overflow-x: clip; }
 .cd-block:has(> .cd-block-content > .hgv), .cd-section:has(.hgv) { overflow: visible !important; }
 .cd-section:has(.hgv) { overflow-x: clip !important; }
 /* volle Breite: Abschnitte brechen aus der ClubDesk-Spalte aus */
-.hgv > section { width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+.hgv > section, .hgv > footer { width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+/* eigene Fußzeile (aus BODY-Ende) statt der ClubDesk-Fußzeile */
+body:has(.hgv > .site-footer) .main > footer { display: none !important; }
+.hgv > .site-footer { margin-top: 0; }
 .hgv .hero { min-height: min(86svh, 860px); }
 .hgv .hero__content { padding-top: 5rem; }
 .hgv .polaroids { top: 6rem; }
