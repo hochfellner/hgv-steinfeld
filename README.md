@@ -55,40 +55,20 @@ Die ClubDesk-Adresse ist `https://hgvsteinfeld.clubdesk.com`. Abweichend lässt 
    ```
 3. Im Repository unter **Settings → Pages**: Source „GitHub Actions“. Der Workflow `.github/workflows/clubdesk.yml`
    veröffentlicht die Seite bei jeder Änderung und täglich nach dem ClubDesk-Abgleich (ohne `_werkzeuge/` und README).
-4. Unter **Custom domain** `hgv-steinfeld.at` eintragen. Bei Veröffentlichung über GitHub Actions reicht die Datei `CNAME` dafür nicht.
-   Nach der DNS-Umstellung **Enforce HTTPS** aktivieren.
+4. **Keine** Custom domain eintragen (siehe „Domain: bleibt bei ClubDesk“).
 
-## Domain: Webseite bei GitHub, E-Mail weiter über ClubDesk
+## Domain: bleibt bei ClubDesk
 
-Webseite und E-Mail laufen über **getrennte DNS-Einträge**:
+**Entscheid (9. 12. 2026):** Die Vereinsseite unter `hgv-steinfeld.at` bleibt bei **ClubDesk**. Sie bekommt dort
+das neue Aussehen (Nachbau: `_werkzeuge/clubdesk_nachbau.py`, `_werkzeuge/clubdesk-design.css`). Domain, DNS (Nameserver `ns1–3.dns-zonen.ch`)
+und E-Mail bleiben unverändert bei ClubDesk, eine DNS-Umstellung ist nicht nötig (ClubDesk-Ticket 265361).
 
-| Typ | Name | Wert | Wofür |
-|---|---|---|---|
-| A | `@` | 185.199.108.153 | Webseite (GitHub) |
-| A | `@` | 185.199.109.153 | Webseite (GitHub) |
-| A | `@` | 185.199.110.153 | Webseite (GitHub) |
-| A | `@` | 185.199.111.153 | Webseite (GitHub) |
-| CNAME | `www` | `hochfellner.github.io` | Webseite (GitHub) |
-| MX / TXT | `@` | **unverändert lassen** | E-Mail über ClubDesk |
+Diese GitHub-Seite läuft nur unter `https://hochfellner.github.io/hgv-steinfeld/` und dient als Vorlage für den
+ClubDesk-Nachbau. **Unter Settings → Pages keine Custom domain eintragen:** Die Domain zeigt auf ClubDesk.
 
-So gehen Sie vor:
-1. In ClubDesk die eigene Domain **nur noch für E-Mail** verwenden und die Webseite dort abmelden.
-   ClubDesk bietet „nur Webseite“, „nur E-Mail“ oder beides an.
-2. Beim **Domain-Registrar** (wo hgv-steinfeld.at gekauft wurde) die bisherigen A- und CNAME-Einträge
-   der Webseite durch die Werte oben ersetzen. **MX- und TXT-Einträge (SPF/DKIM) nicht anfassen.**
-3. Die Umstellung kann bis zu 24–48 Stunden dauern. Danach eine Test-Mail an die Vereinsadresse schicken.
-
-Tipp: Vor der Umstellung einen Screenshot der bestehenden DNS-Einträge machen.
-
-**Ist-Stand (geprüft am 2. 12. 2026):** Die Nameserver der Domain sind `ns1–3.dns-zonen.ch`, also die von ClubDesk.
-Die DNS-Einträge werden deshalb **in ClubDesk** geändert, nicht beim Registrar. Es sei denn, man wechselt die Nameserver.
-
-| Typ | Name | Wert heute |
-|---|---|---|
-| A | `@` | 5.148.169.160 (ClubDesk-Webseite) → wird ersetzt |
-| CNAME | `www` | hgv-steinfeld.at → wird `hochfellner.github.io` |
-| MX | `@` | 1 mx0.clubdesk.com, 1 mx1.clubdesk.com → **bleibt** |
-| TXT | `@` | v=spf1 redirect=_spf.clubdesk.com → **bleibt** |
+Falls die Seite doch einmal zu GitHub umziehen soll, liefert ClubDesk die E-Mail-Einträge
+(MX `mx0`/`mx1.clubdesk.com`, SPF, DKIM `cd0`/`cd1._domainkey`, DMARC). Dann alle Einträge zuerst beim Registrar anlegen,
+danach die Nameserver umstellen. ClubDesk entfernt die alte Zone erst einen Tag später, damit keine Mails verloren gehen.
 
 ## Aufnahmeansuchen
 
@@ -104,7 +84,7 @@ falls ClubDesk das einmal erlaubt.
 Damit die ClubDesk-Seiten wie die neue Webseite aussehen, steht in ClubDesk unter
 **Webseite → Einstellungen → Optionen → Code-Fragmente → HEAD-Ende** der Inhalt von
 `_werkzeuge/clubdesk-design.css`, eingefasst in `<style>` und `</style>`. Bei Änderungen dort ersetzen.
-Die Schriften lädt die ClubDesk-Seite von `hgv-steinfeld.at`. Bis die Domain auf GitHub zeigt, erscheinen Ersatzschriften.
+Die Schriften lädt die ClubDesk-Seite aus den ClubDesk-Web-Dateien (`/clubdesk/wwwfiles/`).
 
 ## Bilder austauschen oder ergänzen
 
