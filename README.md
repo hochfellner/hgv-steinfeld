@@ -82,8 +82,10 @@ falls ClubDesk das einmal erlaubt.
 
 ### Design der ClubDesk-Seiten
 Damit die ClubDesk-Seiten wie die neue Webseite aussehen, steht in ClubDesk unter
-**Webseite → Einstellungen → Optionen → Code-Fragmente → HEAD-Ende** der Inhalt von
-`_werkzeuge/clubdesk-design.css`, eingefasst in `<style>` und `</style>`. Bei Änderungen dort ersetzen.
+**Webseite → Einstellungen → Optionen → Code-Fragmente → HEAD-Ende** der komplette Inhalt von
+`_werkzeuge/clubdesk-nachbau/head-ende.html` (erzeugt `_werkzeuge/clubdesk_nachbau.py` aus `_werkzeuge/clubdesk-design.css`,
+dazu die Links auf `custom.css`/`hgv.css` und das Vereins-Favicon). Bei Änderungen den gesamten Inhalt ersetzen.
+Sicherung des Stands vor dem Logo-/Favicon-Update: `_werkzeuge/clubdesk-nachbau/sicherung-head-ende-2026-12-10.html`.
 Die Schriften lädt die ClubDesk-Seite aus den ClubDesk-Web-Dateien (`/clubdesk/wwwfiles/`).
 
 ## Bilder austauschen oder ergänzen

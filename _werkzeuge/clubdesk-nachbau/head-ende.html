@@ -1,0 +1,145 @@
+<link rel="stylesheet" href="wwwfiles/custom.css?v={{lastWwwFilesChange}}" />
+
+<link rel="stylesheet" href="/clubdesk/wwwfiles/hgv.css?v=4" />
+
+<style>
+/* HGV: Design der neuen Webseite – Quelle: neue-website/_werkzeuge/clubdesk-design.css */
+@font-face { font-family: "Fraunces"; font-weight: 300 900; font-style: normal; font-display: swap; src: url("/clubdesk/wwwfiles/fraunces-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-style: normal; font-display: swap; src: url("/clubdesk/wwwfiles/inter-latin-wght-normal.woff2") format("woff2"); }
+:root { --hgv-brand: #00923f; --hgv-brand-dark: #00783a; --hgv-forest: #15301f; --hgv-forest-2: #1e4029; --hgv-leaf: #e3eedb; --hgv-cream: #f6f1e6; --hgv-paper: #fbf8f2; --hgv-sun: #f2b632; --hgv-ink: #1b2620; --hgv-muted: #5b6a60; --hgv-line: rgba(27,38,32,.14); --hgv-serif: "Fraunces", Georgia, "Times New Roman", serif; --hgv-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body, .main, .cd-light, main.content-wrapper { background: var(--hgv-cream) !important; color: var(--hgv-ink) !important; }
+body, body p:not(.hgv *), body li:not(.hgv *), body td:not(.hgv *), body label:not(.hgv *), body input:not(.hgv *), body select:not(.hgv *), body textarea:not(.hgv *), body button:not(.hgv *) { font-family: var(--hgv-sans) !important; }
+body h1:not(.hgv *), body h2:not(.hgv *), body h3:not(.hgv *), body .cd-club-name:not(.hgv *) { font-family: var(--hgv-serif) !important; color: var(--hgv-forest) !important; font-weight: 600 !important; letter-spacing: -.01em; font-style: normal !important; }
+body h1:not(.hgv *) { font-size: clamp(2rem, 4.5vw, 3rem) !important; line-height: 1.1 !important; }
+body a:not(.hgv *) { color: var(--hgv-brand-dark); }
+.navigation-bar, .cd-navigation-bar-container, .cd-navigation-bar-content, .mobile-menu-bar, .mobile-menu-bar-fixed, .cd-mobile-menu-bar-content, .menu-bar, .menu-bar-fixed { background: var(--hgv-forest) !important; border: 0 !important; }
+.cd-menu ul, .cd-menu li, .menu-bar ul, .menu-bar-fixed ul, .cd-mobile-menu ul, .cd-mobile-menu-background { background: var(--hgv-forest-2) !important; }
+.cd-club-name, .cd-club-name:hover { color: #fff !important; font-size: 1.35rem !important; text-decoration: none !important; }
+.cd-club-logo { background: #fff; border-radius: 50%; padding: 3px; }
+.cd-link-login, .cd-link-login i { color: rgba(255,255,255,.8) !important; }
+.cd-menu-item, .cd-menu-item:visited { color: rgba(255,255,255,.85) !important; font-family: var(--hgv-sans) !important; font-weight: 500 !important; }
+.cd-menu-item:hover, .cd-menu-item.cd-menu-active, .cd-menu-item.active { color: var(--hgv-sun) !important; }
+.nav-icon span, .nav-icon::before, .nav-icon::after { background: #fff !important; }
+.menu-label { color: #fff !important; }
+.cd-block:has(form) { background: var(--hgv-paper); border-radius: 28px; padding: clamp(1.4rem, 4vw, 2.6rem) !important; box-shadow: 0 2px 6px rgba(21,48,31,.08), 0 24px 60px rgba(21,48,31,.16); max-width: 860px; margin: 0 auto 3rem !important; }
+.cd-data-label { font-weight: 600 !important; font-size: .9rem !important; color: var(--hgv-ink) !important; margin-bottom: .35rem !important; }
+input.cd-data-formfield, select.cd-data-formfield, textarea.cd-data-formfield { width: 100%; border: 1.5px solid var(--hgv-line) !important; border-radius: 12px !important; background: #fff !important; padding: .8rem .95rem !important; font-size: 1rem !important; color: var(--hgv-ink) !important; box-shadow: none !important; transition: border-color .2s, box-shadow .2s; min-height: 48px; }
+textarea.cd-data-formfield { min-height: 120px; }
+input.cd-data-formfield:focus, select.cd-data-formfield:focus, textarea.cd-data-formfield:focus { outline: none !important; border-color: var(--hgv-brand) !important; box-shadow: 0 0 0 4px rgba(0,146,63,.14) !important; }
+.cd-form-checkbox-container { display: flex !important; align-items: flex-start; gap: .6rem; }
+.cd-form-checkbox-container span:not(.hgv *), .cd-block-content span:not(.hgv *) { font-family: var(--hgv-sans) !important; font-size: .95rem; }
+.cd-form-checkbox-container input[type=checkbox] { accent-color: var(--hgv-brand); width: 20px; height: 20px; margin-top: .15rem !important; }
+.cd-button, .cd-button-primary, input[type=submit].cd-button { background: var(--hgv-brand) !important; color: #fff !important; border: 0 !important; border-radius: 999px !important; padding: .95rem 1.8rem !important; font-weight: 600 !important; font-size: 1rem !important; cursor: pointer; box-shadow: 0 6px 18px rgba(0,146,63,.28) !important; transition: transform .2s, background .2s; }
+.cd-button:hover, .cd-button-primary:hover { background: var(--hgv-brand-dark) !important; transform: translateY(-2px); }
+.cd-footer, .cd-footer * { background: var(--hgv-forest) !important; color: rgba(255,255,255,.8) !important; }
+.cd-footer a { color: #fff !important; }
+.cc-window { font-family: var(--hgv-sans) !important; }
+.cc-btn.cc-allow { background: var(--hgv-brand) !important; color: #fff !important; }
+body .cd-navigation-bar-container .cd-club-name, body .cd-navigation-bar-container .cd-club-name:hover { color: #fff !important; }
+.cd-block-content, .cd-block-content *:not(i):not(.hgv *) { font-family: var(--hgv-sans) !important; }
+.cd-block-content h1:not(.hgv *), .cd-block-content h2:not(.hgv *), .cd-block-content h3:not(.hgv *) { font-family: var(--hgv-serif) !important; }
+
+/* Dunkle Abschnitte (cd-dark, z. B. „Hier finden Sie uns“) */
+.cd-section.cd-dark { background: var(--hgv-forest) !important; color: #fff !important; }
+.cd-section.cd-dark h1, .cd-section.cd-dark h2, .cd-section.cd-dark h3,
+.cd-section.cd-dark p, .cd-section.cd-dark span, .cd-section.cd-dark li { color: #fff !important; }
+.cd-section.cd-dark a { color: var(--hgv-sun) !important; }
+/* Fußzeile: gelbe Linie des alten Designs ausblenden */
+.cd-footer hr, .cd-footer .cd-separator { display: none !important; }
+/* Neue Startseite (.hgv): ClubDesk-Grundstil für Absätze und Listen aufheben, damit sie wie auf der neuen Seite aussehen */
+.hgv { font-weight: 400; text-align: start; }
+.hgv :where(div, p, li, td, figcaption, blockquote, dd, dt) { font-family: inherit; font-weight: inherit; font-size: inherit; line-height: inherit; text-align: inherit; }
+.hgv :where(h1, h2, h3, h4, h5, h6) { text-align: inherit; }
+.hgv :where(strong, b) { font-weight: 700; }
+
+/* Besuchte Links: ClubDesk färbt sie rot (.cd-light .tinyMceContent a:visited); hier dieselben Farben wie unbesucht */
+.hgv.hgv.hgv a:visited { color: var(--brand-dark); }
+.hgv.hgv.hgv .btn:visited { color: var(--fg); }
+.hgv.hgv.hgv .info-list a:visited, .hgv.hgv.hgv .docs a:visited { color: var(--ink); }
+.hgv.hgv.hgv .aside-card .docs a:visited { color: #fff; }
+.hgv.hgv.hgv .site-footer a:visited { color: rgba(255,255,255,.85); }
+.hgv.hgv.hgv .person__mail:visited { color: var(--brand); }
+.hgv.hgv.hgv a:visited:hover { color: var(--forest); }
+.hgv.hgv.hgv .btn:visited:hover { color: var(--fg); }
+.hgv.hgv.hgv .info-list a:visited:hover { color: var(--brand); }
+.hgv.hgv.hgv .site-footer a:visited:hover { color: var(--sun); }
+
+/* Hauptmenü wie auf der neuen Seite: Reihenfolge, ohne „Willkommen“ (Logo führt zur Startseite), „Mitglied werden“ als gelber Knopf */
+.cd-mobile-menu-level-1 ul { display: flex; flex-direction: column; }
+:is(.cd-menu-level-1, .cd-mobile-menu-level-1) li { order: 8; }
+:is(.cd-menu-level-1, .cd-mobile-menu-level-1) li:has(> a[href="/"]), :is(.cd-menu-level-1, .cd-mobile-menu-level-1) li:has(> a[href="/willkommen"]) { display: none !important; }
+:is(.cd-menu-level-1, .cd-mobile-menu-level-1) li:has(> a[href$="#anlage"]) { order: 1; }
+:is(.cd-menu-level-1, .cd-mobile-menu-level-1) li:has(> a[href$="#gartenjahr"]) { order: 2; }
+:is(.cd-menu-level-1, .cd-mobile-menu-level-1) li:has(> a[href$="#termine"]) { order: 3; }
+:is(.cd-menu-level-1, .cd-mobile-menu-level-1) li:has(> a[href$="#chronik"]) { order: 4; }
+:is(.cd-menu-level-1, .cd-mobile-menu-level-1) li:has(> a[href$="#verein"]) { order: 5; }
+:is(.cd-menu-level-1, .cd-mobile-menu-level-1) li:has(> a[href$="#kontakt"]) { order: 6; }
+:is(.cd-menu-level-1, .cd-mobile-menu-level-1) li:has(> a[href="/mitglied_werden"]) { order: 7; }
+.cd-menu-level-1 li { display: flex; align-items: center; }
+.cd-menu-level-1 a.cd-menu-item[href="/mitglied_werden"] { background: var(--hgv-sun) !important; color: var(--hgv-forest) !important; border-radius: 999px; padding: .6rem 1.05rem !important; font-size: .9rem !important; font-weight: 600 !important; margin-left: .4rem; line-height: 1 !important; }
+.cd-menu-level-1 a.cd-menu-item[href="/mitglied_werden"]:hover { background: #fff !important; }
+/* Handy-Menü: Gelb des alten ClubDesk-Designs durch Grün ersetzen */
+.cd-mobile-menu-level-1, .cd-mobile-menu-level-1.open { background: var(--hgv-forest-2) !important; }
+.cd-mobile-menu-level-1 a.cd-menu-item { border-bottom-color: rgba(255,255,255,.12) !important; }
+.cd-mobile-menu-level-1 a.cd-menu-item[href="/mitglied_werden"] { color: var(--hgv-sun) !important; }
+.cd-skip-link { background: var(--hgv-sun) !important; color: var(--hgv-forest) !important; }
+
+/* Vereinsname oben wie auf der neuen Seite: Fraunces, darunter GRAZ-EGGENBERG in Kapitälchen */
+.cd-club-name { display: inline-block !important; line-height: 1.05 !important; letter-spacing: -.01em !important; font-weight: 600 !important; }
+.cd-club-name::after { content: "Graz-Eggenberg"; display: block; font-family: var(--hgv-sans); font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .75; margin-top: .3rem; }
+.cd-club-logo-and-name { gap: .9rem; }
+
+/* Startseite: Seitenhintergrund wie auf der neuen Seite (Papierweiß statt Creme); Feste liegt in der Termine-Sektion und braucht eigenen Hintergrund */
+body:has(.hgv .hero), body:has(.hgv .hero) :is(.main, .cd-light, main.content-wrapper) { background: var(--hgv-paper) !important; }
+.hgv #feste { background: var(--hgv-paper); }
+.cd-section:has(.hgv #termine) .cd-block:last-child:has(.hgv #chronik) { padding-bottom: 0 !important; }
+/* Startseite (Desktop): Kopfzeile wie auf der neuen Seite durchsichtig über dem Luftbild, eine Zeile, Luftbild bildschirmhoch */
+@media (min-width: 1200px) {
+  body:has(.hgv .hero) .cd-navigation-bar-container { position: absolute !important; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 76px; padding: 0 max(1.25rem, calc((100% - 1240px) / 2)); background: transparent !important; }
+  body:has(.hgv .hero) :is(.navigation-bar, .cd-navigation-bar-content, .menu-bar, .menu-bar-content) , body:has(.hgv .hero) .menu-bar :is(ul, li) { background: transparent !important; }
+  body:has(.hgv .hero) :is(.navigation-bar, .cd-navigation-bar-content) { display: contents !important; }
+  body:has(.hgv .hero) .cd-club-logo { width: 46px !important; height: 46px !important; padding: 2px; }
+  body:has(.hgv .hero) .cd-club-logo-and-name { gap: .75rem; }
+  body:has(.hgv .hero) .cd-club-name { font-size: 1.2rem !important; }
+  body:has(.hgv .hero) .cd-club-logo-and-name { order: 0; flex: none; }
+  body:has(.hgv .hero) .cd-navigation-bar-container .cd-filler { display: none !important; }
+  body:has(.hgv .hero) .menu-bar ul { flex-wrap: nowrap !important; }
+  body:has(.hgv .hero) .menu-bar .cd-menu-item { white-space: nowrap; }
+  body:has(.hgv .hero) .menu-bar { order: 1; flex: 1; height: auto; }
+  body:has(.hgv .hero) .cd-login-link-desktop { order: 2; flex: none; }
+  body:has(.hgv .hero) .menu-bar .cd-menu-item:not([href="/mitglied_werden"]) { font-size: .95rem !important; padding: .5rem .8rem !important; color: #fff !important; }
+  body:has(.hgv .hero) .menu-bar .cd-menu-item:not([href="/mitglied_werden"]):hover { color: var(--hgv-sun) !important; }
+  body:has(.hgv .hero) .menu-bar .cd-menu-level-1 > ul { justify-content: flex-end; }
+  body:has(.hgv .hero) .hgv .hero { min-height: 100svh; }
+  body:has(.hgv .hero) .hgv .hero__content { padding-top: calc(76px + 4rem); }
+}
+/* Erstes Luftbild: beim Zoomen nicht nach unten wandern, sonst bleibt oben ein Streifen frei */
+.hgv .hero__slide:first-child { --dy: 0% !important; }
+
+/* Logo der neuen Seite statt des ClubDesk-Bilds (hgv.js tauscht es aus); Farbe über currentColor */
+.hgv-logo { display: block; width: 46px; height: 46px; flex: none; color: #fff; transition: color .35s; }
+/* Feste Menüleiste von ClubDesk beim Scrollen: ganz links beginnen, einheitlich grün */
+.menu-bar-fixed { left: 0 !important; right: 0 !important; width: auto !important; margin: 0 !important; }
+.menu-bar-fixed .cd-menu-level-1 > ul, .menu-bar-fixed .cd-menu-level-1 > ul > li { background: transparent !important; }
+/* Logo + Name in den festen Leisten (von hgv.js eingefügt) */
+:is(.menu-bar-fixed .menu-bar-content, .mobile-menu-bar-fixed .cd-mobile-menu-bar-content):has(.hgv-fix-brand) { display: flex !important; flex-direction: row !important; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 max(1.25rem, calc((100% - 1240px) / 2)) !important; }
+.hgv-fix-brand { order: -1; margin-right: auto; display: flex; align-items: center; gap: .7rem; flex: none; color: #fff !important; text-decoration: none !important; font-family: var(--hgv-serif) !important; font-weight: 600; font-size: 1.1rem; letter-spacing: -.01em; }
+.hgv-fix-brand .hgv-logo { width: 38px; height: 38px; }
+.menu-bar-fixed .cd-menubar { flex: 1; }
+.menu-bar-fixed .cd-menu-level-1 > ul { justify-content: flex-end; }
+@media (max-width: 359px) { .hgv-fix-brand span { display: none; } }
+/* Startseite (Desktop): Kopfzeile mit Logo bleibt beim Scrollen stehen und wird hell wie auf der neuen Seite (hgv.js setzt html.hgv-solid) */
+@media (min-width: 1200px) {
+  body:has(.hgv .hero) .cd-navigation-bar-container { position: fixed !important; transition: background .35s, box-shadow .35s; }
+  body:has(.hgv .hero) .menu-bar-fixed { display: none !important; }
+  html.hgv-solid body:has(.hgv .hero) .cd-navigation-bar-container { background: rgba(251,248,242,.92) !important; -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 1px 0 var(--hgv-line); }
+  html.hgv-solid body:has(.hgv .hero) .cd-navigation-bar-container :is(.cd-club-name, .cd-club-name:hover, .cd-link-login, .cd-link-login i) { color: var(--hgv-forest) !important; }
+  html.hgv-solid body:has(.hgv .hero) .menu-bar .cd-menu-item:not([href="/mitglied_werden"]) { color: var(--hgv-forest) !important; }
+  html.hgv-solid body:has(.hgv .hero) .menu-bar .cd-menu-item:not([href="/mitglied_werden"]):hover { color: var(--hgv-brand) !important; }
+  html.hgv-solid body:has(.hgv .hero) .hgv-logo { color: var(--hgv-brand); }
+}
+</style>
+
+<link rel="icon" href="/clubdesk/wwwfiles/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/clubdesk/wwwfiles/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/clubdesk/wwwfiles/apple-touch-icon.png">
