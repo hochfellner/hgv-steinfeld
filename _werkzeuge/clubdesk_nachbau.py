@@ -6,8 +6,8 @@ Ausgabe in _werkzeuge/clubdesk-nachbau/:
   hgv.css       Design der neuen Seite, eingeschlossen in .hgv (stört ClubDesk-eigene Seiten nicht)
   hgv.js        Diashow, Einblenden, Jahreszeiten, Lightbox, Karte
   body-ende.html Fußzeile und Lightbox, kommt mit hgv.js in das Code-Fragment „BODY-Ende“
-  head-ende.html  komplettes Code-Fragment „HEAD-Ende“ (alles ersetzen)
-  head-ende-favicon.html  Favicon-Zeilen für das Code-Fragment „HEAD-Ende“
+  custom.css    Anpassungen an ClubDesk (aus clubdesk-design.css), als Web-Datei hochladen
+  head-ende.html  komplettes Code-Fragment „HEAD-Ende“ (nur Verweise auf hgv.css, custom.css, Favicons)
   upload.txt    Dateien, die in ClubDesk unter Web-Dateien hochgeladen werden müssen
 
 ClubDesk liefert hochgeladene Web-Dateien unter /clubdesk/wwwfiles/<name> aus.
@@ -18,7 +18,6 @@ import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "_werkzeuge", "clubdesk-nachbau")
 WWW = "/clubdesk/wwwfiles/"
-HGV_VERSION = 4   # ?v= für hgv.css im HEAD-Ende; erhöhen, wenn hgv.css neu hochgeladen wird
 FAVICONS = ["favicon.svg", "favicon.ico", "apple-touch-icon.png"]   # liegen im Hauptordner   # ClubDesk-Seiten haben <base href="/clubdesk/">
 
 # Teile der Startseite: (Dateiname, Abschnitts-IDs bzw. Klassen in index.html)
@@ -348,19 +347,20 @@ def main():
         f.write(css)
     with open(os.path.join(OUT, "hgv.js"), "w", encoding="utf-8") as f:
         f.write(js_bauen())
-    # Komplettes Code-Fragment „HEAD-Ende“: zum Einfügen in ClubDesk (ersetzt den gesamten bisherigen Inhalt)
+    # Design-Anpassungen kommen in die Web-Datei custom.css (Tipp vom ClubDesk-Support):
+    # einfach hochladen und ersetzen, kein Einfügen in Code-Fragmente mehr nötig.
     design = lesen("_werkzeuge/clubdesk-design.css")
     design = design[design.index("/* HGV: Design der neuen Webseite"):].rstrip()
+    with open(os.path.join(OUT, "custom.css"), "w", encoding="utf-8") as f:
+        f.write("/* Heimgartenverein Steinfeld – automatisch erzeugt aus _werkzeuge/clubdesk-design.css,\n"
+                "   bitte nicht in ClubDesk bearbeiten, sondern dort ändern und neu erzeugen. */\n" + design + "\n")
+    # Code-Fragment „HEAD-Ende“: nur noch Verweise. {{lastWwwFilesChange}} ändert sich bei jedem Hochladen,
+    # dadurch holen Browser nach einem Upload automatisch die neue Fassung.
+    # Reihenfolge: hgv.css (Grunddesign), dann custom.css (Anpassungen an ClubDesk, überschreibt).
     with open(os.path.join(OUT, "head-ende.html"), "w", encoding="utf-8") as f:
-        f.write('<link rel="stylesheet" href="wwwfiles/custom.css?v={{lastWwwFilesChange}}" />\n\n'
-                f'<link rel="stylesheet" href="{WWW}hgv.css?v={HGV_VERSION}" />\n\n'
-                "<style>\n" + design + "\n</style>\n\n"
+        f.write('<link rel="stylesheet" href="wwwfiles/hgv.css?v={{lastWwwFilesChange}}" />\n'
+                '<link rel="stylesheet" href="wwwfiles/custom.css?v={{lastWwwFilesChange}}" />\n'
                 f'<link rel="icon" href="{WWW}favicon.svg" type="image/svg+xml">\n'
-                f'<link rel="icon" href="{WWW}favicon.ico" sizes="32x32">\n'
-                f'<link rel="apple-touch-icon" href="{WWW}apple-touch-icon.png">\n')
-    # Favicon des Vereins statt des ClubDesk-Favicons: Zeilen kommen ins Code-Fragment „HEAD-Ende“ (nach </style>)
-    with open(os.path.join(OUT, "head-ende-favicon.html"), "w", encoding="utf-8") as f:
-        f.write(f'<link rel="icon" href="{WWW}favicon.svg" type="image/svg+xml">\n'
                 f'<link rel="icon" href="{WWW}favicon.ico" sizes="32x32">\n'
                 f'<link rel="apple-touch-icon" href="{WWW}apple-touch-icon.png">\n')
     with open(os.path.join(OUT, "upload.txt"), "w", encoding="utf-8") as f:
@@ -368,6 +368,7 @@ def main():
             f.write("assets/" + d + "\n")
         for d in FAVICONS:
             f.write(d + "\n")
+        f.write("_werkzeuge/clubdesk-nachbau/hgv.css\n_werkzeuge/clubdesk-nachbau/custom.css\n")
     groesse = sum(os.path.getsize(os.path.join(ROOT, "assets", d)) for d in dateien) + sum(os.path.getsize(os.path.join(ROOT, d)) for d in FAVICONS)
     print(f"{len(dateien)} Dateien zum Hochladen, zusammen {groesse/1e6:.1f} MB")
     for name, _ in TEILE:

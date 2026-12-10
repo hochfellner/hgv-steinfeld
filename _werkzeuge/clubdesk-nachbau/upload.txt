@@ -92,3 +92,5 @@ assets/img/wi-weg-800.webp
 favicon.svg
 favicon.ico
 apple-touch-icon.png
+_werkzeuge/clubdesk-nachbau/hgv.css
+_werkzeuge/clubdesk-nachbau/custom.css

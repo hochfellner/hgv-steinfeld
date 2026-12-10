@@ -81,10 +81,14 @@ das nur auf der ClubDesk-Seite selbst funktioniert. Der fertige Entwurf liegt in
 falls ClubDesk das einmal erlaubt.
 
 ### Design der ClubDesk-Seiten
-Damit die ClubDesk-Seiten wie die neue Webseite aussehen, steht in ClubDesk unter
-**Webseite → Einstellungen → Optionen → Code-Fragmente → HEAD-Ende** der komplette Inhalt von
-`_werkzeuge/clubdesk-nachbau/head-ende.html` (erzeugt `_werkzeuge/clubdesk_nachbau.py` aus `_werkzeuge/clubdesk-design.css`,
-dazu die Links auf `custom.css`/`hgv.css` und das Vereins-Favicon). Bei Änderungen den gesamten Inhalt ersetzen.
+Damit die ClubDesk-Seiten wie die neue Webseite aussehen, erzeugt `_werkzeuge/clubdesk_nachbau.py` zwei Stylesheets,
+die in ClubDesk unter **Web-Dateien** hochgeladen werden (gleichnamige Datei ersetzen):
+- `_werkzeuge/clubdesk-nachbau/hgv.css` – Grunddesign der neuen Seite (aus `assets/css/style.css`)
+- `_werkzeuge/clubdesk-nachbau/custom.css` – Anpassungen an ClubDesk (aus `_werkzeuge/clubdesk-design.css`, nur dort ändern)
+
+Im Code-Fragment **Webseite → Einstellungen → Optionen → Code-Fragmente → HEAD-Ende** stehen nur noch die Verweise
+darauf und auf das Vereins-Favicon (`_werkzeuge/clubdesk-nachbau/head-ende.html`). Dank `?v={{lastWwwFilesChange}}`
+laden Browser nach jedem Hochladen automatisch die neue Fassung – das HEAD-Ende muss dafür nicht mehr geändert werden.
 Sicherung des Stands vor dem Logo-/Favicon-Update: `_werkzeuge/clubdesk-nachbau/sicherung-head-ende-2026-12-10.html`.
 Die Schriften lädt die ClubDesk-Seite aus den ClubDesk-Web-Dateien (`/clubdesk/wwwfiles/`).
 
