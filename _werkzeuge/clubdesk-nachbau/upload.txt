@@ -89,3 +89,6 @@ assets/img/wi-kranz-1600.webp
 assets/img/wi-kranz-800.webp
 assets/img/wi-weg-1600.webp
 assets/img/wi-weg-800.webp
+favicon.svg
+favicon.ico
+apple-touch-icon.png

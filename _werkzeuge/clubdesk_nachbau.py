@@ -6,6 +6,7 @@ Ausgabe in _werkzeuge/clubdesk-nachbau/:
   hgv.css       Design der neuen Seite, eingeschlossen in .hgv (stört ClubDesk-eigene Seiten nicht)
   hgv.js        Diashow, Einblenden, Jahreszeiten, Lightbox, Karte
   body-ende.html Fußzeile und Lightbox, kommt mit hgv.js in das Code-Fragment „BODY-Ende“
+  head-ende-favicon.html  Favicon-Zeilen für das Code-Fragment „HEAD-Ende“
   upload.txt    Dateien, die in ClubDesk unter Web-Dateien hochgeladen werden müssen
 
 ClubDesk liefert hochgeladene Web-Dateien unter /clubdesk/wwwfiles/<name> aus.
@@ -15,7 +16,8 @@ import os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "_werkzeuge", "clubdesk-nachbau")
-WWW = "/clubdesk/wwwfiles/"   # ClubDesk-Seiten haben <base href="/clubdesk/">
+WWW = "/clubdesk/wwwfiles/"
+FAVICONS = ["favicon.svg", "favicon.ico", "apple-touch-icon.png"]   # liegen im Hauptordner   # ClubDesk-Seiten haben <base href="/clubdesk/">
 
 # Teile der Startseite: (Dateiname, Abschnitts-IDs bzw. Klassen in index.html)
 TEILE = [
@@ -344,10 +346,17 @@ def main():
         f.write(css)
     with open(os.path.join(OUT, "hgv.js"), "w", encoding="utf-8") as f:
         f.write(js_bauen())
+    # Favicon des Vereins statt des ClubDesk-Favicons: Zeilen kommen ins Code-Fragment „HEAD-Ende“ (nach </style>)
+    with open(os.path.join(OUT, "head-ende-favicon.html"), "w", encoding="utf-8") as f:
+        f.write(f'<link rel="icon" href="{WWW}favicon.svg" type="image/svg+xml">\n'
+                f'<link rel="icon" href="{WWW}favicon.ico" sizes="32x32">\n'
+                f'<link rel="apple-touch-icon" href="{WWW}apple-touch-icon.png">\n')
     with open(os.path.join(OUT, "upload.txt"), "w", encoding="utf-8") as f:
         for d in sorted(dateien):
             f.write("assets/" + d + "\n")
-    groesse = sum(os.path.getsize(os.path.join(ROOT, "assets", d)) for d in dateien)
+        for d in FAVICONS:
+            f.write(d + "\n")
+    groesse = sum(os.path.getsize(os.path.join(ROOT, "assets", d)) for d in dateien) + sum(os.path.getsize(os.path.join(ROOT, d)) for d in FAVICONS)
     print(f"{len(dateien)} Dateien zum Hochladen, zusammen {groesse/1e6:.1f} MB")
     for name, _ in TEILE:
         print(f"  {name}: {os.path.getsize(os.path.join(OUT, name))/1000:.1f} kB")
