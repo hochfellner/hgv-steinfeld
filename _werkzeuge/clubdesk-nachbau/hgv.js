@@ -216,3 +216,32 @@ document.addEventListener("DOMContentLoaded", () => {
     box.prepend(a);
   });
 });
+
+/* ClubDesk-Kopfzeile: Logo der neuen Seite statt des ClubDesk-Bilds; beim Scrollen html.hgv-solid (CSS im HEAD-Ende) */
+document.addEventListener("DOMContentLoaded", () => {
+  const vorlage = document.querySelector(".hgv .site-footer .brand__logo");
+  if (vorlage) document.querySelectorAll("img.cd-club-logo").forEach(img => {
+    const svg = vorlage.cloneNode(true);
+    svg.setAttribute("class", "hgv-logo");
+    const link = img.closest("a");
+    if (link) link.setAttribute("aria-label", "Heimgartenverein Steinfeld – Startseite");
+    img.replaceWith(svg);
+  });
+  /* Feste Leisten von ClubDesk (erscheinen beim Scrollen) haben kein Logo: Logo + Name links einfügen */
+  if (vorlage) document.querySelectorAll(".menu-bar-fixed .menu-bar-content, .mobile-menu-bar-fixed .cd-mobile-menu-bar-content").forEach(leiste => {
+    const a = document.createElement("a");
+    a.className = "hgv-fix-brand";
+    a.href = "/";
+    a.setAttribute("aria-label", "Heimgartenverein Steinfeld – Startseite");
+    const svg = vorlage.cloneNode(true);
+    svg.setAttribute("class", "hgv-logo");
+    const name = document.createElement("span");
+    name.textContent = "Heimgartenverein Steinfeld";
+    a.append(svg, name);
+    leiste.prepend(a);
+  });
+  const root = document.documentElement;
+  const onScroll = () => root.classList.toggle("hgv-solid", scrollY > 40);
+  onScroll();
+  addEventListener("scroll", onScroll, { passive: true });
+});

@@ -2,7 +2,7 @@
    Design der neuen Webseite für die ClubDesk-Seiten
    Einbau: ClubDesk → Webseite → Einstellungen → Optionen → Code-Fragmente → HEAD-Ende,
            dort zwischen <style> und </style> einfügen (siehe README).
-   Diese Datei entspricht 1:1 dem Inhalt in ClubDesk (Stand 9. 12. 2026).
+   Diese Datei entspricht 1:1 dem Inhalt in ClubDesk (Stand 10. 12. 2026).
    Menü: Link-Seiten in ClubDesk (Die Anlage, Gartenjahr, Chronik, Verein, Kontakt → https://hgv-steinfeld.at/#…),
    Reihenfolge und Knopf per CSS unten. Regeln mit :not(.hgv *) gelten nicht für die neue Startseite (.hgv), die ihr Design aus hgv.css bekommt.
    ========================================================================== */
@@ -86,3 +86,58 @@ body .cd-navigation-bar-container .cd-club-name, body .cd-navigation-bar-contain
 .cd-mobile-menu-level-1 a.cd-menu-item { border-bottom-color: rgba(255,255,255,.12) !important; }
 .cd-mobile-menu-level-1 a.cd-menu-item[href="/mitglied_werden"] { color: var(--hgv-sun) !important; }
 .cd-skip-link { background: var(--hgv-sun) !important; color: var(--hgv-forest) !important; }
+
+/* Vereinsname oben wie auf der neuen Seite: Fraunces, darunter GRAZ-EGGENBERG in Kapitälchen */
+.cd-club-name { display: inline-block !important; line-height: 1.05 !important; letter-spacing: -.01em !important; font-weight: 600 !important; }
+.cd-club-name::after { content: "Graz-Eggenberg"; display: block; font-family: var(--hgv-sans); font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .75; margin-top: .3rem; }
+.cd-club-logo-and-name { gap: .9rem; }
+
+/* Startseite: Seitenhintergrund wie auf der neuen Seite (Papierweiß statt Creme); Feste liegt in der Termine-Sektion und braucht eigenen Hintergrund */
+body:has(.hgv .hero), body:has(.hgv .hero) :is(.main, .cd-light, main.content-wrapper) { background: var(--hgv-paper) !important; }
+.hgv #feste { background: var(--hgv-paper); }
+.cd-section:has(.hgv #termine) .cd-block:last-child:has(.hgv #chronik) { padding-bottom: 0 !important; }
+/* Startseite (Desktop): Kopfzeile wie auf der neuen Seite durchsichtig über dem Luftbild, eine Zeile, Luftbild bildschirmhoch */
+@media (min-width: 1200px) {
+  body:has(.hgv .hero) .cd-navigation-bar-container { position: absolute !important; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 76px; padding: 0 max(1.25rem, calc((100% - 1240px) / 2)); background: transparent !important; }
+  body:has(.hgv .hero) :is(.navigation-bar, .cd-navigation-bar-content, .menu-bar, .menu-bar-content) , body:has(.hgv .hero) .menu-bar :is(ul, li) { background: transparent !important; }
+  body:has(.hgv .hero) :is(.navigation-bar, .cd-navigation-bar-content) { display: contents !important; }
+  body:has(.hgv .hero) .cd-club-logo { width: 46px !important; height: 46px !important; padding: 2px; }
+  body:has(.hgv .hero) .cd-club-logo-and-name { gap: .75rem; }
+  body:has(.hgv .hero) .cd-club-name { font-size: 1.2rem !important; }
+  body:has(.hgv .hero) .cd-club-logo-and-name { order: 0; flex: none; }
+  body:has(.hgv .hero) .cd-navigation-bar-container .cd-filler { display: none !important; }
+  body:has(.hgv .hero) .menu-bar ul { flex-wrap: nowrap !important; }
+  body:has(.hgv .hero) .menu-bar .cd-menu-item { white-space: nowrap; }
+  body:has(.hgv .hero) .menu-bar { order: 1; flex: 1; height: auto; }
+  body:has(.hgv .hero) .cd-login-link-desktop { order: 2; flex: none; }
+  body:has(.hgv .hero) .menu-bar .cd-menu-item:not([href="/mitglied_werden"]) { font-size: .95rem !important; padding: .5rem .8rem !important; color: #fff !important; }
+  body:has(.hgv .hero) .menu-bar .cd-menu-item:not([href="/mitglied_werden"]):hover { color: var(--hgv-sun) !important; }
+  body:has(.hgv .hero) .menu-bar .cd-menu-level-1 > ul { justify-content: flex-end; }
+  body:has(.hgv .hero) .hgv .hero { min-height: 100svh; }
+  body:has(.hgv .hero) .hgv .hero__content { padding-top: calc(76px + 4rem); }
+}
+/* Erstes Luftbild: beim Zoomen nicht nach unten wandern, sonst bleibt oben ein Streifen frei */
+.hgv .hero__slide:first-child { --dy: 0% !important; }
+
+/* Logo der neuen Seite statt des ClubDesk-Bilds (hgv.js tauscht es aus); Farbe über currentColor */
+.hgv-logo { display: block; width: 46px; height: 46px; flex: none; color: #fff; transition: color .35s; }
+/* Feste Menüleiste von ClubDesk beim Scrollen: ganz links beginnen, einheitlich grün */
+.menu-bar-fixed { left: 0 !important; right: 0 !important; width: auto !important; margin: 0 !important; }
+.menu-bar-fixed .cd-menu-level-1 > ul, .menu-bar-fixed .cd-menu-level-1 > ul > li { background: transparent !important; }
+/* Logo + Name in den festen Leisten (von hgv.js eingefügt) */
+:is(.menu-bar-fixed .menu-bar-content, .mobile-menu-bar-fixed .cd-mobile-menu-bar-content):has(.hgv-fix-brand) { display: flex !important; flex-direction: row !important; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 max(1.25rem, calc((100% - 1240px) / 2)) !important; }
+.hgv-fix-brand { order: -1; margin-right: auto; display: flex; align-items: center; gap: .7rem; flex: none; color: #fff !important; text-decoration: none !important; font-family: var(--hgv-serif) !important; font-weight: 600; font-size: 1.1rem; letter-spacing: -.01em; }
+.hgv-fix-brand .hgv-logo { width: 38px; height: 38px; }
+.menu-bar-fixed .cd-menubar { flex: 1; }
+.menu-bar-fixed .cd-menu-level-1 > ul { justify-content: flex-end; }
+@media (max-width: 359px) { .hgv-fix-brand span { display: none; } }
+/* Startseite (Desktop): Kopfzeile mit Logo bleibt beim Scrollen stehen und wird hell wie auf der neuen Seite (hgv.js setzt html.hgv-solid) */
+@media (min-width: 1200px) {
+  body:has(.hgv .hero) .cd-navigation-bar-container { position: fixed !important; transition: background .35s, box-shadow .35s; }
+  body:has(.hgv .hero) .menu-bar-fixed { display: none !important; }
+  html.hgv-solid body:has(.hgv .hero) .cd-navigation-bar-container { background: rgba(251,248,242,.92) !important; -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 1px 0 var(--hgv-line); }
+  html.hgv-solid body:has(.hgv .hero) .cd-navigation-bar-container :is(.cd-club-name, .cd-club-name:hover, .cd-link-login, .cd-link-login i) { color: var(--hgv-forest) !important; }
+  html.hgv-solid body:has(.hgv .hero) .menu-bar .cd-menu-item:not([href="/mitglied_werden"]) { color: var(--hgv-forest) !important; }
+  html.hgv-solid body:has(.hgv .hero) .menu-bar .cd-menu-item:not([href="/mitglied_werden"]):hover { color: var(--hgv-brand) !important; }
+  html.hgv-solid body:has(.hgv .hero) .hgv-logo { color: var(--hgv-brand); }
+}
