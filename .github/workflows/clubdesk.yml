@@ -21,11 +21,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  veroeffentlichen:
+  zusammenstellen:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -55,11 +52,22 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
-      - id: deploy
-        uses: actions/deploy-pages@v5
 
       - name: Fehler beim ClubDesk-Abgleich melden
         if: steps.abruf.outcome == 'failure'
         run: |
           echo "::error::Der ClubDesk-Abgleich ist fehlgeschlagen – siehe Schritt 'Daten von ClubDesk holen'."
           exit 1
+
+  # Eigener Job: startet erst, wenn das Paket fertig hochgeladen ist
+  # (im selben Job fand deploy-pages das Paket manchmal nicht).
+  veroeffentlichen:
+    needs: zusammenstellen
+    if: ${{ !cancelled() && needs.zusammenstellen.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
