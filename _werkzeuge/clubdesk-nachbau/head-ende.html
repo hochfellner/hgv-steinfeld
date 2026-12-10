@@ -29,8 +29,11 @@ input.cd-data-formfield:focus, select.cd-data-formfield:focus, textarea.cd-data-
 .cd-form-checkbox-container { display: flex !important; align-items: flex-start; gap: .6rem; }
 .cd-form-checkbox-container span:not(.hgv *), .cd-block-content span:not(.hgv *) { font-family: var(--hgv-sans) !important; font-size: .95rem; }
 .cd-form-checkbox-container input[type=checkbox] { accent-color: var(--hgv-brand); width: 20px; height: 20px; margin-top: .15rem !important; }
-.cd-button, .cd-button-primary, input[type=submit].cd-button { background: var(--hgv-brand) !important; color: #fff !important; border: 0 !important; border-radius: 999px !important; padding: .95rem 1.8rem !important; font-weight: 600 !important; font-size: 1rem !important; cursor: pointer; box-shadow: 0 6px 18px rgba(0,146,63,.28) !important; transition: transform .2s, background .2s; }
-.cd-button:hover, .cd-button-primary:hover { background: var(--hgv-brand-dark) !important; transform: translateY(-2px); }
+.cd-button, .cd-button-primary, input[type=submit].cd-button { background: var(--hgv-brand) !important; color: #fff !important; border: 0 !important; border-radius: 999px !important; padding: .95rem 1.5rem !important; font-weight: 600 !important; font-size: 1rem !important; cursor: pointer; box-shadow: 0 6px 18px rgba(0,146,63,.25) !important; transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s cubic-bezier(.2,.7,.2,1), background .25s !important; }
+.cd-button:hover, .cd-button-primary:hover, input[type=submit].cd-button:hover { background: var(--hgv-brand-dark) !important; color: #fff !important; transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,146,63,.32) !important; }
+/* Klick-Rahmen nur bei Tastaturbedienung (wie auf der neuen Seite), nicht rot nach Mausklick */
+:is(.cd-mobile-menu-button, .cd-menu-item, .cd-button, .cd-link-login, .cd-club-logo-and-name a):focus:not(:focus-visible) { outline: none !important; }
+:is(.cd-mobile-menu-button, .cd-menu-item, .cd-button, .cd-link-login, .cd-club-logo-and-name a):focus-visible { outline: 2px solid var(--hgv-brand) !important; outline-offset: 2px; }
 .cd-footer, .cd-footer * { background: var(--hgv-forest) !important; color: rgba(255,255,255,.8) !important; }
 .cd-footer a { color: #fff !important; }
 .cc-window { font-family: var(--hgv-sans) !important; }
@@ -93,50 +96,90 @@ body .cd-navigation-bar-container .cd-club-name, body .cd-navigation-bar-contain
 body:has(.hgv .hero), body:has(.hgv .hero) :is(.main, .cd-light, main.content-wrapper) { background: var(--hgv-paper) !important; }
 .hgv #feste { background: var(--hgv-paper); }
 .cd-section:has(.hgv #termine) .cd-block:last-child:has(.hgv #chronik) { padding-bottom: 0 !important; }
-/* Startseite (Desktop): Kopfzeile wie auf der neuen Seite durchsichtig über dem Luftbild, eine Zeile, Luftbild bildschirmhoch */
-@media (min-width: 1200px) {
-  body:has(.hgv .hero) .cd-navigation-bar-container { position: absolute !important; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 76px; padding: 0 max(1.25rem, calc((100% - 1240px) / 2)); background: transparent !important; }
-  body:has(.hgv .hero) :is(.navigation-bar, .cd-navigation-bar-content, .menu-bar, .menu-bar-content) , body:has(.hgv .hero) .menu-bar :is(ul, li) { background: transparent !important; }
-  body:has(.hgv .hero) :is(.navigation-bar, .cd-navigation-bar-content) { display: contents !important; }
-  body:has(.hgv .hero) .cd-club-logo { width: 46px !important; height: 46px !important; padding: 2px; }
-  body:has(.hgv .hero) .cd-club-logo-and-name { gap: .75rem; }
-  body:has(.hgv .hero) .cd-club-name { font-size: 1.2rem !important; }
-  body:has(.hgv .hero) .cd-club-logo-and-name { order: 0; flex: none; }
-  body:has(.hgv .hero) .cd-navigation-bar-container .cd-filler { display: none !important; }
-  body:has(.hgv .hero) .menu-bar ul { flex-wrap: nowrap !important; }
-  body:has(.hgv .hero) .menu-bar .cd-menu-item { white-space: nowrap; }
-  body:has(.hgv .hero) .menu-bar { order: 1; flex: 1; height: auto; }
-  body:has(.hgv .hero) .cd-login-link-desktop { order: 2; flex: none; }
-  body:has(.hgv .hero) .menu-bar .cd-menu-item:not([href="/mitglied_werden"]) { font-size: .95rem !important; padding: .5rem .8rem !important; color: #fff !important; }
-  body:has(.hgv .hero) .menu-bar .cd-menu-item:not([href="/mitglied_werden"]):hover { color: var(--hgv-sun) !important; }
-  body:has(.hgv .hero) .menu-bar .cd-menu-level-1 > ul { justify-content: flex-end; }
-  body:has(.hgv .hero) .hgv .hero { min-height: 100svh; }
-  body:has(.hgv .hero) .hgv .hero__content { padding-top: calc(76px + 4rem); }
-}
+/* Startseite: Luftbild bildschirmhoch, Inhalt unter der Kopfzeile */
+.hgv .hero { min-height: 100svh; }
+.hgv .hero__content { padding-top: calc(var(--hgv-header-h) + 4rem); }
 /* Erstes Luftbild: beim Zoomen nicht nach unten wandern, sonst bleibt oben ein Streifen frei */
 .hgv .hero__slide:first-child { --dy: 0% !important; }
 
+/* ==========================================================================
+   Kopfzeile wie auf der neuen Seite – alle Seiten, alle Breiten
+   - eine Zeile, fest oben; Startseite durchsichtig über dem Luftbild, Unterseiten dunkelgrün
+   - beim Scrollen hell (hgv.js setzt html.hgv-solid)
+   - Menüpunkte: beim Darüberfahren heller Hintergrund, kein Gelb; aktiver Punkt wie die anderen
+   - ab 992 px Breite und schmäler: ☰-Menü wie auf der neuen Seite
+   ========================================================================== */
+:root { --hgv-header-h: 76px; }
 /* Logo der neuen Seite statt des ClubDesk-Bilds (hgv.js tauscht es aus); Farbe über currentColor */
 .hgv-logo { display: block; width: 46px; height: 46px; flex: none; color: #fff; transition: color .35s; }
-/* Feste Menüleiste von ClubDesk beim Scrollen: ganz links beginnen, einheitlich grün */
-.menu-bar-fixed { left: 0 !important; right: 0 !important; width: auto !important; margin: 0 !important; }
-.menu-bar-fixed .cd-menu-level-1 > ul, .menu-bar-fixed .cd-menu-level-1 > ul > li { background: transparent !important; }
-/* Logo + Name in den festen Leisten (von hgv.js eingefügt) */
-:is(.menu-bar-fixed .menu-bar-content, .mobile-menu-bar-fixed .cd-mobile-menu-bar-content):has(.hgv-fix-brand) { display: flex !important; flex-direction: row !important; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 max(1.25rem, calc((100% - 1240px) / 2)) !important; }
-.hgv-fix-brand { order: -1; margin-right: auto; display: flex; align-items: center; gap: .7rem; flex: none; color: #fff !important; text-decoration: none !important; font-family: var(--hgv-serif) !important; font-weight: 600; font-size: 1.1rem; letter-spacing: -.01em; }
-.hgv-fix-brand .hgv-logo { width: 38px; height: 38px; }
-.menu-bar-fixed .cd-menubar { flex: 1; }
-.menu-bar-fixed .cd-menu-level-1 > ul { justify-content: flex-end; }
-@media (max-width: 359px) { .hgv-fix-brand span { display: none; } }
-/* Startseite (Desktop): Kopfzeile mit Logo bleibt beim Scrollen stehen und wird hell wie auf der neuen Seite (hgv.js setzt html.hgv-solid) */
-@media (min-width: 1200px) {
-  body:has(.hgv .hero) .cd-navigation-bar-container { position: fixed !important; transition: background .35s, box-shadow .35s; }
-  body:has(.hgv .hero) .menu-bar-fixed { display: none !important; }
-  html.hgv-solid body:has(.hgv .hero) .cd-navigation-bar-container { background: rgba(251,248,242,.92) !important; -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 1px 0 var(--hgv-line); }
-  html.hgv-solid body:has(.hgv .hero) .cd-navigation-bar-container :is(.cd-club-name, .cd-club-name:hover, .cd-link-login, .cd-link-login i) { color: var(--hgv-forest) !important; }
-  html.hgv-solid body:has(.hgv .hero) .menu-bar .cd-menu-item:not([href="/mitglied_werden"]) { color: var(--hgv-forest) !important; }
-  html.hgv-solid body:has(.hgv .hero) .menu-bar .cd-menu-item:not([href="/mitglied_werden"]):hover { color: var(--hgv-brand) !important; }
-  html.hgv-solid body:has(.hgv .hero) .hgv-logo { color: var(--hgv-brand); }
+.cd-navigation-bar-container {
+  position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; z-index: 1000 !important;
+  display: flex !important; align-items: center; justify-content: space-between; gap: 1rem;
+  height: var(--hgv-header-h) !important; margin: 0 !important; box-sizing: border-box;
+  padding: 0 max(1.25rem, calc((100% - 1240px) / 2)) !important;
+  background: var(--hgv-forest) !important; transition: background .35s, box-shadow .35s;
+}
+:is(.navigation-bar, .cd-navigation-bar-content) { display: contents !important; }
+.cd-navigation-bar-container :is(.menu-bar, .menu-bar-content, .menu-bar ul, .menu-bar li) { background: transparent !important; }
+.cd-navigation-bar-container .cd-filler { display: none !important; }
+.cd-club-logo-and-name { order: 0; flex: none; display: flex; align-items: center; gap: .75rem; }
+.cd-club-name { font-size: 1.2rem !important; }
+.cd-navigation-bar-container .menu-bar { order: 1; flex: 1; height: auto; }
+.cd-navigation-bar-container .menu-bar ul { flex-wrap: nowrap !important; justify-content: flex-end; }
+.cd-login-link-desktop { order: 2; flex: none; }
+html:not(.hgv-solid) body:has(.hgv .hero) .cd-navigation-bar-container { background: transparent !important; }
+body:not(:has(.hgv .hero)) main.content-wrapper { padding-top: var(--hgv-header-h) !important; }
+/* Feste Ersatzleisten von ClubDesk werden nicht mehr gebraucht */
+.menu-bar-fixed { display: none !important; }
+/* In der festen Handy-Leiste steckt das aufklappende Menü: Leiste selbst ausblenden, Menü behalten */
+.mobile-menu-bar-fixed { height: 0 !important; min-height: 0 !important; overflow: visible !important; background: transparent !important; box-shadow: none !important; }
+.mobile-menu-bar-fixed > .cd-mobile-menu-bar-content { display: none !important; }
+/* Beim Scrollen hell */
+html.hgv-solid .cd-navigation-bar-container { background: rgba(255,255,255,.97) !important; -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 1px 0 rgba(21,48,31,.10), 0 6px 20px rgba(21,48,31,.10); }
+html.hgv-solid .cd-navigation-bar-container :is(.cd-club-name, .cd-club-name:hover, .cd-link-login, .cd-link-login i) { color: var(--hgv-forest) !important; }
+html.hgv-solid .hgv-logo { color: var(--hgv-brand); }
+/* Menüpunkte */
+.menu-bar .cd-menu-level-1 a.cd-menu-item:not([href="/mitglied_werden"]),
+.menu-bar .cd-menu-level-1 a.cd-menu-item:not([href="/mitglied_werden"]):is(:visited, .cd-menu-active, .cd-menu-selected, .active) {
+  color: #fff !important; background: transparent !important; font-size: .95rem !important; font-weight: 500 !important;
+  padding: .5rem .8rem !important; border-radius: 999px; white-space: nowrap; text-decoration: none !important; transition: background .2s;
+}
+.menu-bar .cd-menu-level-1 a.cd-menu-item:not([href="/mitglied_werden"]):hover { color: #fff !important; background: rgba(255,255,255,.16) !important; }
+html.hgv-solid .menu-bar .cd-menu-level-1 a.cd-menu-item:not([href="/mitglied_werden"]),
+html.hgv-solid .menu-bar .cd-menu-level-1 a.cd-menu-item:not([href="/mitglied_werden"]):is(:visited, .cd-menu-active, .cd-menu-selected, .active) { color: var(--hgv-forest) !important; }
+html.hgv-solid .menu-bar .cd-menu-level-1 a.cd-menu-item:not([href="/mitglied_werden"]):hover { color: var(--hgv-forest) !important; background: var(--hgv-leaf) !important; }
+/* Knopf „Mitglied werden“ wie der gelbe Knopf der neuen Seite */
+.cd-menu-level-1 a.cd-menu-item[href="/mitglied_werden"] { transition: transform .25s cubic-bezier(.2,.7,.2,1), background .25s, box-shadow .25s cubic-bezier(.2,.7,.2,1); box-shadow: 0 6px 18px rgba(242,182,50,.35); white-space: nowrap; }
+.cd-menu-level-1 a.cd-menu-item[href="/mitglied_werden"]:hover { background: #ffc94d !important; color: var(--hgv-forest) !important; transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,146,63,.32); }
+/* Mittlere Breiten: etwas enger, Login nur als Symbol */
+@media (max-width: 1199px) {
+  .cd-club-name { font-size: 1.05rem !important; }
+  .menu-bar .cd-menu-level-1 a.cd-menu-item:not([href="/mitglied_werden"]) { padding: .45rem .5rem !important; font-size: .9rem !important; }
+  .cd-link-login { font-size: 0 !important; }
+  .cd-link-login i { font-size: 1rem !important; }
+}
+/* Schmal: ☰ rechts in der Kopfzeile */
+@media (max-width: 992px) {
+  .cd-navigation-bar-container { padding-right: 4.5rem !important; }
+  .mobile-menu-bar { position: fixed !important; top: 0 !important; right: max(.5rem, calc((100% - 1240px) / 2)) !important; left: auto !important; height: var(--hgv-header-h) !important; z-index: 1001 !important; display: flex !important; align-items: center; background: transparent !important; width: auto !important; }
+  .mobile-menu-bar .cd-mobile-menu-bar-content { position: static !important; background: transparent !important; padding: .5rem !important; }
+  .mobile-menu-bar .cd-mobile-menu-button { padding: .5rem; cursor: pointer; }
+  .mobile-menu-bar .menu-label { display: none !important; }
+  html.hgv-solid .nav-icon span, html.hgv-solid .nav-icon::before, html.hgv-solid .nav-icon::after { background: var(--hgv-forest) !important; }
+  .cd-login-link-desktop { display: none !important; }
+  /* Aufgeklapptes Menü wie auf der neuen Seite: helle Fläche unter der Kopfzeile */
+  .cd-mobile-menu-background { background: transparent !important; }
+  .cd-mobile-menu-level-1, .cd-mobile-menu-level-1.open { top: var(--hgv-header-h) !important; bottom: auto !important; height: auto !important; max-height: calc(100vh - var(--hgv-header-h)); overflow-y: auto; background: var(--hgv-paper) !important; padding: .5rem 1.25rem 1.5rem !important; box-shadow: 0 20px 40px rgba(0,0,0,.12); box-sizing: border-box; }
+  .cd-mobile-menu-level-1 ul, .cd-mobile-menu-level-1 li { background: transparent !important; }
+  .cd-mobile-menu-level-1 a.cd-menu-item, .cd-mobile-menu-level-1 a.cd-menu-item:is(:visited, .cd-menu-active, .cd-menu-selected, .active) { color: var(--hgv-forest) !important; background: transparent !important; font-size: 1.05rem !important; font-weight: 500 !important; padding: .9rem .5rem !important; border-bottom: 1px solid var(--hgv-line) !important; text-decoration: none !important; }
+  .cd-mobile-menu-level-1 a.cd-menu-item:hover { background: var(--hgv-leaf) !important; }
+  .cd-mobile-menu-level-1 a.cd-menu-item[href="/mitglied_werden"], .cd-mobile-menu-level-1 a.cd-menu-item[href="/mitglied_werden"]:visited { display: flex; justify-content: center; margin-top: 1rem; background: var(--hgv-sun) !important; color: var(--hgv-forest) !important; border: 0 !important; border-radius: 999px; font-weight: 600 !important; }
+  .cd-mobile-menu-level-1 a.cd-menu-item[href="/mitglied_werden"]:hover { background: #ffc94d !important; }
+  /* Kopfzeile bei offenem Menü hell */
+  html:has(.cd-mobile-menu-level-1.open) body .cd-navigation-bar-container.cd-navigation-bar-container { background: var(--hgv-paper) !important; }
+  html:has(.cd-mobile-menu-level-1.open) .cd-navigation-bar-container :is(.cd-club-name, .cd-club-name:hover) { color: var(--hgv-forest) !important; }
+  html:has(.cd-mobile-menu-level-1.open) .hgv-logo { color: var(--hgv-brand); }
+  html:has(.cd-mobile-menu-level-1.open) :is(.nav-icon span, .nav-icon::before, .nav-icon::after) { background: var(--hgv-forest) !important; }
 }
 </style>
 

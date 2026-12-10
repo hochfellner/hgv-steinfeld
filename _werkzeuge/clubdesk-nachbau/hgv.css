@@ -153,9 +153,9 @@
 .hgv .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 
 .hgv .site-header.is-solid, .hgv .site-header.is-static {
-  background: rgba(251,248,242,.9); color: var(--forest);
+  background: rgba(255,255,255,.97); color: var(--forest);
   backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
-  box-shadow: 0 1px 0 var(--line);
+  box-shadow: 0 1px 0 rgba(21,48,31,.10), 0 6px 20px rgba(21,48,31,.10);
 }
 
 .hgv .brand { display: flex; align-items: center; gap: .75rem; color: inherit; text-decoration: none; }
