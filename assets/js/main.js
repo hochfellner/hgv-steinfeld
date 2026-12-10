@@ -17,13 +17,20 @@
   /* Mobile Navigation ------------------------------------------------------ */
   const toggle = $(".nav-toggle"), nav = $(".nav");
   if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const open = nav.classList.toggle("is-open");
+    const setOpen = open => {
+      nav.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", open);
+      toggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+    };
+    toggle.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
+    $$("a", nav).forEach(a => a.addEventListener("click", () => setOpen(false)));
+    /* Tippen außerhalb oder Esc schließt das Menü */
+    document.addEventListener("click", e => {
+      if (nav.classList.contains("is-open") && !nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
     });
-    $$("a", nav).forEach(a => a.addEventListener("click", () => {
-      nav.classList.remove("is-open"); toggle.setAttribute("aria-expanded", "false");
-    }));
+    addEventListener("keydown", e => {
+      if (e.key === "Escape" && nav.classList.contains("is-open")) { setOpen(false); toggle.focus(); }
+    });
   }
 
   /* Hero-Diashow (Luftbilder) ---------------------------------------------- */

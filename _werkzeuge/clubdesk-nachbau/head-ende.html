@@ -105,7 +105,7 @@ body:has(.hgv .hero), body:has(.hgv .hero) :is(.main, .cd-light, main.content-wr
 /* ==========================================================================
    Kopfzeile wie auf der neuen Seite – alle Seiten, alle Breiten
    - eine Zeile, fest oben; Startseite durchsichtig über dem Luftbild, Unterseiten dunkelgrün
-   - beim Scrollen hell (hgv.js setzt html.hgv-solid)
+   - beim Scrollen dunkelgrün (hgv.js setzt html.hgv-solid)
    - Menüpunkte: beim Darüberfahren heller Hintergrund, kein Gelb; aktiver Punkt wie die anderen
    - ab 992 px Breite und schmäler: ☰-Menü wie auf der neuen Seite
    ========================================================================== */
@@ -134,10 +134,8 @@ body:not(:has(.hgv .hero)) main.content-wrapper { padding-top: var(--hgv-header-
 /* In der festen Handy-Leiste steckt das aufklappende Menü: Leiste selbst ausblenden, Menü behalten */
 .mobile-menu-bar-fixed { height: 0 !important; min-height: 0 !important; overflow: visible !important; background: transparent !important; box-shadow: none !important; }
 .mobile-menu-bar-fixed > .cd-mobile-menu-bar-content { display: none !important; }
-/* Beim Scrollen hell */
-html.hgv-solid .cd-navigation-bar-container { background: rgba(255,255,255,.97) !important; -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 1px 0 rgba(21,48,31,.10), 0 6px 20px rgba(21,48,31,.10); }
-html.hgv-solid .cd-navigation-bar-container :is(.cd-club-name, .cd-club-name:hover, .cd-link-login, .cd-link-login i) { color: var(--hgv-forest) !important; }
-html.hgv-solid .hgv-logo { color: var(--hgv-brand); }
+/* Beim Scrollen dunkelgrün mit Schatten, damit sich die Leiste klar von der hellen Seite abhebt */
+html.hgv-solid .cd-navigation-bar-container { background: var(--hgv-forest) !important; box-shadow: 0 6px 24px rgba(21,48,31,.28); }
 /* Menüpunkte */
 .menu-bar .cd-menu-level-1 a.cd-menu-item:not([href="/mitglied_werden"]),
 .menu-bar .cd-menu-level-1 a.cd-menu-item:not([href="/mitglied_werden"]):is(:visited, .cd-menu-active, .cd-menu-selected, .active) {
@@ -145,9 +143,6 @@ html.hgv-solid .hgv-logo { color: var(--hgv-brand); }
   padding: .5rem .8rem !important; border-radius: 999px; white-space: nowrap; text-decoration: none !important; transition: background .2s;
 }
 .menu-bar .cd-menu-level-1 a.cd-menu-item:not([href="/mitglied_werden"]):hover { color: #fff !important; background: rgba(255,255,255,.16) !important; }
-html.hgv-solid .menu-bar .cd-menu-level-1 a.cd-menu-item:not([href="/mitglied_werden"]),
-html.hgv-solid .menu-bar .cd-menu-level-1 a.cd-menu-item:not([href="/mitglied_werden"]):is(:visited, .cd-menu-active, .cd-menu-selected, .active) { color: var(--hgv-forest) !important; }
-html.hgv-solid .menu-bar .cd-menu-level-1 a.cd-menu-item:not([href="/mitglied_werden"]):hover { color: var(--hgv-forest) !important; background: var(--hgv-leaf) !important; }
 /* Knopf „Mitglied werden“ wie der gelbe Knopf der neuen Seite */
 .cd-menu-level-1 a.cd-menu-item[href="/mitglied_werden"] { transition: transform .25s cubic-bezier(.2,.7,.2,1), background .25s, box-shadow .25s cubic-bezier(.2,.7,.2,1); box-shadow: 0 6px 18px rgba(242,182,50,.35); white-space: nowrap; }
 .cd-menu-level-1 a.cd-menu-item[href="/mitglied_werden"]:hover { background: #ffc94d !important; color: var(--hgv-forest) !important; transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,146,63,.32); }
@@ -163,12 +158,12 @@ html.hgv-solid .menu-bar .cd-menu-level-1 a.cd-menu-item:not([href="/mitglied_we
   .cd-navigation-bar-container { padding-right: 4.5rem !important; }
   .mobile-menu-bar { position: fixed !important; top: 0 !important; right: max(.5rem, calc((100% - 1240px) / 2)) !important; left: auto !important; height: var(--hgv-header-h) !important; z-index: 1001 !important; display: flex !important; align-items: center; background: transparent !important; width: auto !important; }
   .mobile-menu-bar .cd-mobile-menu-bar-content { position: static !important; background: transparent !important; padding: .5rem !important; }
-  .mobile-menu-bar .cd-mobile-menu-button { padding: .5rem; cursor: pointer; }
+  .mobile-menu-bar .cd-mobile-menu-button { padding: 0 !important; cursor: pointer; width: 48px; height: 48px; display: flex !important; align-items: center; justify-content: center; }
   .mobile-menu-bar .menu-label { display: none !important; }
-  html.hgv-solid .nav-icon span, html.hgv-solid .nav-icon::before, html.hgv-solid .nav-icon::after { background: var(--hgv-forest) !important; }
   .cd-login-link-desktop { display: none !important; }
   /* Aufgeklapptes Menü wie auf der neuen Seite: helle Fläche unter der Kopfzeile */
-  .cd-mobile-menu-background { background: transparent !important; }
+  /* Abdunkel-Fläche beginnt unter der Kopfzeile, sonst liegt sie über dem X und es ist nicht klickbar */
+  .cd-mobile-menu-background { background: transparent !important; top: var(--hgv-header-h) !important; }
   .cd-mobile-menu-level-1, .cd-mobile-menu-level-1.open { top: var(--hgv-header-h) !important; bottom: auto !important; height: auto !important; max-height: calc(100vh - var(--hgv-header-h)); overflow-y: auto; background: var(--hgv-paper) !important; padding: .5rem 1.25rem 1.5rem !important; box-shadow: 0 20px 40px rgba(0,0,0,.12); box-sizing: border-box; }
   .cd-mobile-menu-level-1 ul, .cd-mobile-menu-level-1 li { background: transparent !important; }
   .cd-mobile-menu-level-1 a.cd-menu-item, .cd-mobile-menu-level-1 a.cd-menu-item:is(:visited, .cd-menu-active, .cd-menu-selected, .active) { color: var(--hgv-forest) !important; background: transparent !important; font-size: 1.05rem !important; font-weight: 500 !important; padding: .9rem .5rem !important; border-bottom: 1px solid var(--hgv-line) !important; text-decoration: none !important; }
@@ -181,6 +176,10 @@ html.hgv-solid .menu-bar .cd-menu-level-1 a.cd-menu-item:not([href="/mitglied_we
   html:has(.cd-mobile-menu-level-1.open) .hgv-logo { color: var(--hgv-brand); }
   html:has(.cd-mobile-menu-level-1.open) :is(.nav-icon span, .nav-icon::before, .nav-icon::after) { background: var(--hgv-forest) !important; }
 }
+/* Termine: lange Titel („Jahreshauptversammlung“) dürfen die Kachel am Handy nicht sprengen */
+.event-list .cd-tile-h-box { grid-template-columns: auto minmax(0, 1fr) !important; }
+.event-list .cd-tile-h-main-heading { white-space: normal !important; text-overflow: clip !important; overflow: visible !important; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
+@media (max-width: 640px) { .event-list .cd-tile-h-main-heading { font-size: 1.15rem !important; } }
 </style>
 
 <link rel="icon" href="/clubdesk/wwwfiles/favicon.svg" type="image/svg+xml">
