@@ -13,7 +13,7 @@ Ausgabe in _werkzeuge/clubdesk-nachbau/:
 ClubDesk liefert hochgeladene Web-Dateien unter /clubdesk/wwwfiles/<name> aus.
 Aufruf:  python3 _werkzeuge/clubdesk_nachbau.py
 """
-import os, re, sys
+import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "_werkzeuge", "clubdesk-nachbau")
@@ -350,7 +350,43 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 """
 
+# Suchmaschinen: Hauptadresse (Canonical), eigene Beschreibung je Seite, Vereinsdaten (JSON-LD aus index.html).
+# Nur für die bekannten Seiten; Login, Fehlerseite usw. bekommen nichts davon.
+SEO_JS = r"""
+/* Suchmaschinen: Hauptadresse, Beschreibung je Seite, Vereinsdaten */
+document.addEventListener("DOMContentLoaded", () => {
+  const SEITEN = {
+    "/": "",
+    "/mitglied_werden": "Aufnahmeansuchen für eine Parzelle im Heimgartenverein Steinfeld in Graz-Eggenberg: online ausfüllen. Mit Gartenordnung, Statuten und Hinweis zur Wartezeit.",
+    "/impressum": "Impressum des Heimgartenvereins Steinfeld, Eckertstraße 9, 8020 Graz: Medieninhaber, Kontakt, Vereinszweck und Bildnachweis.",
+    "/datenschutz": "Datenschutzerklärung des Heimgartenvereins Steinfeld: Aufnahmeansuchen, Mitgliederdaten, Cookies, Karten und Ihre Rechte."
+  };
+  let pfad = location.pathname.replace(/\/+$/, "") || "/";
+  if (pfad === "/willkommen") pfad = "/";
+  /* ?action=login u. Ä. sind eigene Ansichten unter derselben Adresse */
+  if (!(pfad in SEITEN) || /[?&]action/.test(location.search)) return;
+  if (!document.querySelector('link[rel="canonical"]')) {
+    const l = document.createElement("link");
+    l.rel = "canonical"; l.href = "https://hgv-steinfeld.at" + pfad;
+    document.head.append(l);
+  }
+  const meta = document.querySelector('meta[name="description"]');
+  if (meta && SEITEN[pfad]) meta.content = SEITEN[pfad];
+  if (pfad === "/") {
+    const d = document.createElement("script");
+    d.type = "application/ld+json";
+    d.textContent = JSON.stringify(__VEREIN__);
+    document.head.append(d);
+  }
+});
+"""
+
 # --------------------------------------------------------------------------- JS
+def seo_js():
+    daten = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', lesen("index.html"), re.S).group(1))
+    daten["logo"] = "https://hgv-steinfeld.at" + WWW + "apple-touch-icon.png"
+    return SEO_JS.replace("__VEREIN__", json.dumps(daten, ensure_ascii=False))
+
 def js_bauen():
     js = lesen("assets/js/main.js")
     def raus(start, ende):
@@ -365,7 +401,7 @@ def js_bauen():
     js = js.rstrip()
     assert js.endswith("})();")
     js = js[:-len("})();")] + "});\n"
-    return "/* Automatisch erzeugt aus assets/js/main.js – Quelle: _werkzeuge/clubdesk_nachbau.py */\n" + js + LISTEN_JS + KOPF_JS + EXTRA_JS
+    return "/* Automatisch erzeugt aus assets/js/main.js – Quelle: _werkzeuge/clubdesk_nachbau.py */\n" + js + LISTEN_JS + KOPF_JS + EXTRA_JS + seo_js()
 
 # --------------------------------------------------------------------------- Ablauf
 def main():

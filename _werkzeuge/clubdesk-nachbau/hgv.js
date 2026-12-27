@@ -294,3 +294,30 @@ document.addEventListener("DOMContentLoaded", () => {
     if (treffer[1] === "tel" && f.type === "text") f.type = "tel";
   });
 });
+
+/* Suchmaschinen: Hauptadresse, Beschreibung je Seite, Vereinsdaten */
+document.addEventListener("DOMContentLoaded", () => {
+  const SEITEN = {
+    "/": "",
+    "/mitglied_werden": "Aufnahmeansuchen für eine Parzelle im Heimgartenverein Steinfeld in Graz-Eggenberg: online ausfüllen. Mit Gartenordnung, Statuten und Hinweis zur Wartezeit.",
+    "/impressum": "Impressum des Heimgartenvereins Steinfeld, Eckertstraße 9, 8020 Graz: Medieninhaber, Kontakt, Vereinszweck und Bildnachweis.",
+    "/datenschutz": "Datenschutzerklärung des Heimgartenvereins Steinfeld: Aufnahmeansuchen, Mitgliederdaten, Cookies, Karten und Ihre Rechte."
+  };
+  let pfad = location.pathname.replace(/\/+$/, "") || "/";
+  if (pfad === "/willkommen") pfad = "/";
+  /* ?action=login u. Ä. sind eigene Ansichten unter derselben Adresse */
+  if (!(pfad in SEITEN) || /[?&]action/.test(location.search)) return;
+  if (!document.querySelector('link[rel="canonical"]')) {
+    const l = document.createElement("link");
+    l.rel = "canonical"; l.href = "https://hgv-steinfeld.at" + pfad;
+    document.head.append(l);
+  }
+  const meta = document.querySelector('meta[name="description"]');
+  if (meta && SEITEN[pfad]) meta.content = SEITEN[pfad];
+  if (pfad === "/") {
+    const d = document.createElement("script");
+    d.type = "application/ld+json";
+    d.textContent = JSON.stringify({"@context": "https://schema.org", "@type": "Organization", "name": "Heimgartenverein Steinfeld", "url": "https://hgv-steinfeld.at/", "logo": "https://hgv-steinfeld.at/clubdesk/wwwfiles/apple-touch-icon.png", "email": "info@hgv-steinfeld.at", "telephone": "+43 677 62235960", "address": {"@type": "PostalAddress", "streetAddress": "Eckertstraße 9", "postalCode": "8020", "addressLocality": "Graz", "addressCountry": "AT"}});
+    document.head.append(d);
+  }
+});
