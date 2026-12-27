@@ -177,3 +177,15 @@ html.hgv-solid .cd-navigation-bar-container { background: var(--hgv-forest) !imp
 .event-list .cd-tile-h-box { grid-template-columns: auto minmax(0, 1fr) !important; }
 .event-list .cd-tile-h-main-heading { white-space: normal !important; text-overflow: clip !important; overflow: visible !important; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
 @media (max-width: 640px) { .event-list .cd-tile-h-main-heading { font-size: 1.15rem !important; } }
+
+/* Termine und Vorstand: Adressen und E-Mails vollständig statt mit „…“ */
+.event-list .cd-tile-h-detail-area :is(li, li *) { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+.cd-contactlist-tile-v .cd-tile-v-detail-value, .cd-contactlist-tile-v .cd-tile-v-detail-value a { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere; }
+/* Login steht am Handy/Tablet als letzter Punkt im Menü (hgv.js) */
+.cd-mobile-menu-level-1 a.hgv-login { display: flex !important; align-items: center; justify-content: center; gap: .5rem; margin-top: .5rem; border-bottom: 0 !important; }
+/* Cookie-Hinweis am Handy kompakter */
+@media (max-width: 640px) {
+  .cc-window.cc-banner { padding: .7rem 1rem !important; font-size: 12.5px !important; line-height: 1.4 !important; }
+  .cc-window.cc-banner .cc-message { margin: 0 0 .5rem !important; }
+  .cc-window.cc-banner .cc-btn { padding: .5rem .8rem !important; font-size: 13px !important; }
+}

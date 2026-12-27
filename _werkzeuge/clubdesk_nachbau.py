@@ -295,6 +295,50 @@ document.addEventListener("DOMContentLoaded", () => {
     a.className = "hgv-avatar"; a.setAttribute("aria-hidden", "true");
     a.textContent = (teile[0][0] + (teile.length > 1 ? teile[teile.length - 1][0] : "")).toUpperCase();
     box.prepend(a);
+    /* ClubDesk hängt die Gruppe an: „Rechnungsprüfer (Rechnungsprüfer)“ -> „Rechnungsprüfer“ */
+    const rolle = box.querySelector(".cd-tile-v-main-subheading");
+    if (rolle && !rolle.children.length) rolle.textContent = rolle.textContent.replace(/\s*\([^()]*\)\s*$/, "");
+    /* Lange Adressen nur nach Punkt oder @ umbrechen, nicht mitten in „hgv-steinfeld“ */
+    const mail = box.querySelector('.cd-tile-v-detail-value a[href^="mailto:"]');
+    const m = mail && !mail.children.length && mail.textContent.trim().match(/^([^@\s]+@)([^@\s]+)$/);
+    if (m) {
+      const teil = t => { const s = document.createElement("span"); s.style.whiteSpace = "nowrap"; s.textContent = t; return s; };
+      mail.replaceChildren();
+      [...m[1].split(/(?<=\.)/), m[2]].forEach((t, n) => { if (n) mail.append(document.createElement("wbr")); mail.append(teil(t)); });
+    }
+  });
+});
+"""
+
+EXTRA_JS = r"""
+/* Login ins Handy-Menü; Formularfelder besser bedienbar (Beschriftung, Tastatur, Autofill) */
+document.addEventListener("DOMContentLoaded", () => {
+  const login = document.querySelector(".cd-login-link-desktop a.cd-link-login");
+  const menue = document.querySelector(".cd-mobile-menu-level-1 > ul");
+  if (login && menue && !menue.querySelector(".hgv-login")) {
+    const li = document.createElement("li"), a = document.createElement("a"), i = document.createElement("i");
+    a.className = "cd-menu-item hgv-login";
+    a.href = login.getAttribute("href");
+    i.className = "fas fa-sign-in-alt"; i.setAttribute("aria-hidden", "true");
+    a.append(i, login.textContent.trim());
+    li.append(a); menue.append(li);
+  }
+  /* ClubDesk verknüpft Auswahlfelder nicht mit ihrer Beschriftung */
+  document.querySelectorAll(".cd-form-item select:not([id])").forEach(f => {
+    const l = f.closest(".cd-form-item").querySelector("label[for]");
+    if (l && !document.getElementById(l.htmlFor)) f.id = l.htmlFor;
+  });
+  document.querySelectorAll(".cd-form-checkbox-container").forEach(c => {
+    const box = c.querySelector("input[type=checkbox]"), text = c.querySelector("span");
+    if (box && text && !box.hasAttribute("aria-label")) box.setAttribute("aria-label", text.textContent.trim());
+  });
+  const AUTOFILL = [[/^Vorname/, "given-name"], [/^Nachname/, "family-name"], [/^Geburtsdatum/, "bday"],
+    [/^Adresse/, "address-line1"], [/^E-Mail/, "email"], [/^Telefon/, "tel"]];
+  document.querySelectorAll("label.cd-data-label[for]").forEach(l => {
+    const f = document.getElementById(l.htmlFor), treffer = AUTOFILL.find(([r]) => r.test(l.textContent.trim()));
+    if (!f || !treffer) return;
+    f.autocomplete = treffer[1];
+    if (treffer[1] === "tel" && f.type === "text") f.type = "tel";
   });
 });
 """
@@ -314,7 +358,7 @@ def js_bauen():
     js = js.rstrip()
     assert js.endswith("})();")
     js = js[:-len("})();")] + "});\n"
-    return "/* Automatisch erzeugt aus assets/js/main.js – Quelle: _werkzeuge/clubdesk_nachbau.py */\n" + js + LISTEN_JS + KOPF_JS
+    return "/* Automatisch erzeugt aus assets/js/main.js – Quelle: _werkzeuge/clubdesk_nachbau.py */\n" + js + LISTEN_JS + KOPF_JS + EXTRA_JS
 
 # --------------------------------------------------------------------------- Ablauf
 def main():
@@ -342,6 +386,7 @@ def main():
     lb = re.search(r'<div class="lightbox".*?\n</div>', index, re.S).group(0)
     with open(os.path.join(OUT, "body-ende.html"), "w", encoding="utf-8") as f:
         f.write(pfade('<div class="hgv">\n' + fuss + "\n" + lb + "\n</div>\n"))
+        f.write('<script src="' + WWW + 'hgv.js?v={{lastWwwFilesChange}}"></script>\n')
     css = css_bauen()
     with open(os.path.join(OUT, "hgv.css"), "w", encoding="utf-8") as f:
         f.write(css)
@@ -354,12 +399,17 @@ def main():
     with open(os.path.join(OUT, "custom.css"), "w", encoding="utf-8") as f:
         f.write("/* Heimgartenverein Steinfeld – automatisch erzeugt aus _werkzeuge/clubdesk-design.css,\n"
                 "   bitte nicht in ClubDesk bearbeiten, sondern dort ändern und neu erzeugen. */\n" + design + "\n")
+    # Beschreibung und Vorschaudaten (Suchmaschinen, WhatsApp usw.) aus index.html; og:url bleibt weg,
+    # weil das HEAD-Ende für alle Seiten gilt. Das Vorschaubild liegt in den Web-Dateien.
+    vorschau = [m for m in re.findall(r'<meta (?:name="description"|property="og:(?:type|locale|title|description|image)")[^>]*>', index)]
+    vorschau = [m.replace("https://hgv-steinfeld.at/assets/img/", "https://hgv-steinfeld.at" + WWW) for m in vorschau]
     # Code-Fragment „HEAD-Ende“: nur noch Verweise. {{lastWwwFilesChange}} ändert sich bei jedem Hochladen,
     # dadurch holen Browser nach einem Upload automatisch die neue Fassung.
     # Reihenfolge: hgv.css (Grunddesign), dann custom.css (Anpassungen an ClubDesk, überschreibt).
     with open(os.path.join(OUT, "head-ende.html"), "w", encoding="utf-8") as f:
         f.write('<link rel="stylesheet" href="wwwfiles/hgv.css?v={{lastWwwFilesChange}}" />\n'
                 '<link rel="stylesheet" href="wwwfiles/custom.css?v={{lastWwwFilesChange}}" />\n'
+                + "".join(m + "\n" for m in vorschau) +
                 f'<link rel="icon" href="{WWW}favicon.svg" type="image/svg+xml">\n'
                 f'<link rel="icon" href="{WWW}favicon.ico" sizes="32x32">\n'
                 f'<link rel="apple-touch-icon" href="{WWW}apple-touch-icon.png">\n')
@@ -368,6 +418,7 @@ def main():
             f.write("assets/" + d + "\n")
         for d in FAVICONS:
             f.write(d + "\n")
+        f.write("assets/img/og-bild.jpg\n_werkzeuge/clubdesk-nachbau/hgv.js\n")
         f.write("_werkzeuge/clubdesk-nachbau/hgv.css\n_werkzeuge/clubdesk-nachbau/custom.css\n")
     groesse = sum(os.path.getsize(os.path.join(ROOT, "assets", d)) for d in dateien) + sum(os.path.getsize(os.path.join(ROOT, d)) for d in FAVICONS)
     print(f"{len(dateien)} Dateien zum Hochladen, zusammen {groesse/1e6:.1f} MB")

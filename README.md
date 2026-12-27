@@ -86,8 +86,11 @@ die in ClubDesk unter **Web-Dateien** hochgeladen werden (gleichnamige Datei ers
 - `_werkzeuge/clubdesk-nachbau/hgv.css` – Grunddesign der neuen Seite (aus `assets/css/style.css`)
 - `_werkzeuge/clubdesk-nachbau/custom.css` – Anpassungen an ClubDesk (aus `_werkzeuge/clubdesk-design.css`, nur dort ändern)
 
+Dazu kommt `_werkzeuge/clubdesk-nachbau/hgv.js` (Diashow, Kopfzeile, Login im Handy-Menü, Formularhilfen), eingebunden im
+Code-Fragment **BODY-Ende**.
+
 Im Code-Fragment **Webseite → Einstellungen → Optionen → Code-Fragmente → HEAD-Ende** stehen nur noch die Verweise
-darauf und auf das Vereins-Favicon (`_werkzeuge/clubdesk-nachbau/head-ende.html`). Dank `?v={{lastWwwFilesChange}}`
+darauf, Beschreibung/Vorschaudaten für Suchmaschinen und WhatsApp sowie das Vereins-Favicon (`_werkzeuge/clubdesk-nachbau/head-ende.html`). Dank `?v={{lastWwwFilesChange}}`
 laden Browser nach jedem Hochladen automatisch die neue Fassung – das HEAD-Ende muss dafür nicht mehr geändert werden.
 Sicherung des Stands vor dem Logo-/Favicon-Update: `_werkzeuge/clubdesk-nachbau/sicherung-head-ende-2026-12-10.html`.
 Die Schriften lädt die ClubDesk-Seite aus den ClubDesk-Web-Dateien (`/clubdesk/wwwfiles/`).
