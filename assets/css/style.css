@@ -76,7 +76,7 @@ em.accent { font-style: italic; color: var(--brand); }
 .eyebrow {
   display: inline-flex; align-items: center; gap: .6rem;
   font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
-  color: var(--brand); margin-bottom: 1.1rem;
+  color: var(--brand-dark); margin-bottom: 1.1rem;
 }
 .eyebrow::before { content: ""; width: 28px; height: 2px; background: currentColor; border-radius: 2px; }
 .lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.6; color: var(--muted); }
@@ -198,11 +198,13 @@ em.accent { font-style: italic; color: var(--brand); }
 .stats__grid { display: grid; grid-template-columns: repeat(4, 1fr); }
 .stat { padding: 2.4rem 1.5rem; border-left: 1px solid rgba(255,255,255,.1); }
 .stat:first-child { border-left: 0; }
-.stat__num { font-family: var(--serif); font-size: clamp(2.2rem, 4vw, 3.3rem); font-weight: 500; line-height: 1; color: var(--sun); letter-spacing: -.02em; }
+.stat__num { font-family: var(--serif); font-size: clamp(2.2rem, 4vw, 3.3rem); font-weight: 500; line-height: 1; color: var(--sun); letter-spacing: -.02em; white-space: nowrap; }
 .stat__num small { font-size: .5em; margin-left: .15em; color: #fff; opacity: .85; }
 .stat__label { margin-top: .6rem; font-size: .92rem; opacity: .8; }
 @media (max-width: 760px) {
   .stats__grid { grid-template-columns: repeat(2, 1fr); }
+  .stat { padding-inline: 1.1rem; }
+  .stat__num { font-size: clamp(1.7rem, 7.6vw, 2.6rem); } /* „100–150 m²“ bleibt in einer Zeile */
   .stat:nth-child(3) { border-left: 0; }
   .stat:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.1); }
 }
@@ -450,6 +452,7 @@ em.accent { font-style: italic; color: var(--brand); }
 .map-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .map-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(10,28,17,.96) 0%, rgba(10,28,17,.85) 45%, rgba(10,28,17,.2) 85%); }
 .map-card__body { padding: 2rem; }
+@media (max-width: 640px) { .map-card::before { background: linear-gradient(0deg, rgba(10,28,17,.96) 0%, rgba(10,28,17,.86) 55%, rgba(10,28,17,.68) 100%); } }
 .map-card address { font-style: normal; font-family: var(--serif); font-size: 1.7rem; line-height: 1.2; margin-bottom: .6rem; }
 .map-card p { opacity: .85; max-width: 440px; }
 .map-card .btns { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; }

@@ -49,8 +49,8 @@ document.addEventListener("DOMContentLoaded", () => {
       load($("img", slides[(i + 1) % slides.length])); // nächstes Bild vorbereiten
     };
     const restart = () => { clearInterval(timer); if (!reduceMotion) timer = setInterval(() => go(i + 1), 7000); };
-    // restliche Bilder nach dem Laden der Seite im Hintergrund holen
-    addEventListener("load", () => slides.forEach(sl => load($("img", sl))));
+    // nach dem Laden der Seite nur das nächste Bild holen, die weiteren erst bei Bedarf (siehe go)
+    addEventListener("load", () => load($("img", slides[(i + 1) % slides.length])));
     // erstes Bild sofort zeigen – ohne auf irgendetwas zu warten
     slides[0].classList.add("is-active");
     $$("button", dots).forEach((b, k) => b.setAttribute("aria-current", k === 0));
@@ -259,6 +259,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /* Login ins Handy-Menü; Formularfelder besser bedienbar (Beschriftung, Tastatur, Autofill) */
 document.addEventListener("DOMContentLoaded", () => {
+  /* Startseite: aussagekräftiger Titel statt „Willkommen - …“ (ClubDesk nimmt den Seitennamen) */
+  if (document.querySelector(".hgv .hero")) document.title = "Heimgartenverein Steinfeld – Heimgarten in Graz-Eggenberg";
+  /* Der ClubDesk-Editor fügt zwischen „(“ und Link einen Umbruch ein, sichtbar als „( Datenschutz)“ */
+  document.querySelectorAll(".hgv .osm__hinweis a").forEach(a => {
+    const t = a.previousSibling;
+    if (t && t.nodeType === 3) t.nodeValue = t.nodeValue.replace(/\(\s+$/, "(");
+  });
   const login = document.querySelector(".cd-login-link-desktop a.cd-link-login");
   const menue = document.querySelector(".cd-mobile-menu-level-1 > ul");
   if (login && menue && !menue.querySelector(".hgv-login")) {

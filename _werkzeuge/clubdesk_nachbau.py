@@ -313,6 +313,13 @@ document.addEventListener("DOMContentLoaded", () => {
 EXTRA_JS = r"""
 /* Login ins Handy-Menü; Formularfelder besser bedienbar (Beschriftung, Tastatur, Autofill) */
 document.addEventListener("DOMContentLoaded", () => {
+  /* Startseite: aussagekräftiger Titel statt „Willkommen - …“ (ClubDesk nimmt den Seitennamen) */
+  if (document.querySelector(".hgv .hero")) document.title = "Heimgartenverein Steinfeld – Heimgarten in Graz-Eggenberg";
+  /* Der ClubDesk-Editor fügt zwischen „(“ und Link einen Umbruch ein, sichtbar als „( Datenschutz)“ */
+  document.querySelectorAll(".hgv .osm__hinweis a").forEach(a => {
+    const t = a.previousSibling;
+    if (t && t.nodeType === 3) t.nodeValue = t.nodeValue.replace(/\(\s+$/, "(");
+  });
   const login = document.querySelector(".cd-login-link-desktop a.cd-link-login");
   const menue = document.querySelector(".cd-mobile-menu-level-1 > ul");
   if (login && menue && !menue.querySelector(".hgv-login")) {

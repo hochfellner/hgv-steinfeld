@@ -75,8 +75,8 @@
       load($("img", slides[(i + 1) % slides.length])); // nächstes Bild vorbereiten
     };
     const restart = () => { clearInterval(timer); if (!reduceMotion) timer = setInterval(() => go(i + 1), 7000); };
-    // restliche Bilder nach dem Laden der Seite im Hintergrund holen
-    addEventListener("load", () => slides.forEach(sl => load($("img", sl))));
+    // nach dem Laden der Seite nur das nächste Bild holen, die weiteren erst bei Bedarf (siehe go)
+    addEventListener("load", () => load($("img", slides[(i + 1) % slides.length])));
     // erstes Bild sofort zeigen – ohne auf irgendetwas zu warten
     slides[0].classList.add("is-active");
     $$("button", dots).forEach((b, k) => b.setAttribute("aria-current", k === 0));
